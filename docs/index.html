@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="apple-mobile-web-app-title" content="Secret Santa">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,61 +23,73 @@
 <meta name="twitter:title" content="Secret Santa 2026">
 <meta name="twitter:description" content="Dregið úr hattinum. Sláðu inn lykilinn þinn.">
 <meta name="twitter:image" content="https://alexandersvafdal.github.io/secret-santa/og.png">
-<meta name="theme-color" content="#b3121b">
+<meta name="theme-color" content="#7d0b12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b3121b'/%3E%3Cpath d='M28 38 L32 82 Q50 90 68 82 L72 38Z' fill='%231b1b22'/%3E%3Cellipse cx='50' cy='37' rx='40' ry='9' fill='%230c0c10'/%3E%3Crect x='44' y='12' width='12' height='24' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Red hero (same in both themes, matching the link preview). Sections below: night-red in dark mode, white and blush in light mode. */
-:root{--red:#b3121b;--red2:#d01a24;--deep:#7d0b12;--gold:#ffd23f;--gold2:#e5a823;--snow:#fff;--pink:#ffe3e5;--paper:#fffdf8;--ink:#16171c;
+:root{--red:#b3121b;--red2:#d01a24;--deep:#7d0b12;--gold:#ffd23f;--gold2:#e5a823;--pink:#ffe3e5;--paper:#fffdf8;--ink:#16171c;
   color-scheme:dark;--bg:#17070a;--bg2:#220b0f;--fg:#fff;--mute:#c9a9ad;--line:#3a1a1f;--surf:rgba(255,255,255,.05);--surf2:rgba(255,255,255,.1);--goldt:#ffd23f;--selbg:#fff;--selfg:#b3121b;--c1:rgba(208,26,36,.55);--hatch:rgba(255,255,255,.06);--axis:rgba(255,255,255,.5);--pline:transparent;--shadow:rgba(0,0,0,.25)}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#fff;--bg2:#fbf0f1;--fg:#1d0c0f;--mute:#6f4f55;--line:#ecd3d7;--surf:#fff;--surf2:#f6e4e6;--goldt:#8f6200;--selbg:#b3121b;--selfg:#fff;--c1:#cf3a42;--hatch:rgba(0,0,0,.07);--axis:rgba(0,0,0,.35);--pline:#ecd3d7;--shadow:rgba(179,18,27,.12)}}
 :root[data-theme=light]{color-scheme:light;--bg:#fff;--bg2:#fbf0f1;--fg:#1d0c0f;--mute:#6f4f55;--line:#ecd3d7;--surf:#fff;--surf2:#f6e4e6;--goldt:#8f6200;--selbg:#b3121b;--selfg:#fff;--c1:#cf3a42;--hatch:rgba(0,0,0,.07);--axis:rgba(0,0,0,.35);--pline:#ecd3d7;--shadow:rgba(179,18,27,.12)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);-webkit-tap-highlight-color:transparent;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1;margin:0;letter-spacing:-.01em}
+html{background:var(--deep);scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;background:var(--bg);color:var(--fg);-webkit-tap-highlight-color:transparent;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;transition:background-color .3s,color .3s}
+::selection{background:var(--gold);color:#3a2700}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1;margin:0;letter-spacing:-.01em;text-wrap:balance}
 .in{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 button,a,input{touch-action:manipulation}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pl{color:inherit;text-decoration:none;border-radius:4px}
+@media(hover:hover){.pl:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
 
 /* nav */
-nav{position:sticky;top:0;z-index:12;color:#fff;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--deep) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav{position:sticky;top:0;z-index:12;color:#fff;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--deep) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);transition:box-shadow .25s}
+nav.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.28)}
 nav .in{display:flex;gap:6px;align-items:center;min-height:56px;flex-wrap:nowrap}
+nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:8px}
+nav b svg{width:30px;height:30px}
+nav b span span{color:var(--gold)}
 .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
 .links::-webkit-scrollbar{display:none}
-nav .s,nav .ico{display:none}
-.theme{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.1);box-shadow:none;color:#fff;display:grid;place-items:center}
-.theme svg{width:20px;height:20px}
-.theme:active{transform:scale(.92);box-shadow:none}
-nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:8px}
-nav b .bt span{color:var(--gold)}
-nav a{color:var(--pink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
-nav a.on{background:rgba(255,255,255,.14);color:#fff}
+nav .s{display:none}
+nav a{color:var(--pink);text-decoration:none;font-weight:600;font-size:15px;padding:0 12px;border-radius:999px;white-space:nowrap;min-height:44px;display:flex;align-items:center;transition:background-color .2s,color .2s}
+nav a.on{background:rgba(255,255,255,.16);color:#fff}
 @media(hover:hover){nav a:hover{background:rgba(255,255,255,.12);color:#fff}}
+.ib{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.1);box-shadow:none;color:#fff;display:grid;place-items:center;transition:background-color .2s,opacity .2s,transform .1s}
+.ib svg{width:20px;height:20px}
+.ib:active{transform:scale(.9);box-shadow:none}
+.ib[aria-pressed=false]{opacity:.55}
+@media(hover:hover){.ib:hover{background:rgba(255,255,255,.2)}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse 70% 90% at 72% 40%,var(--red2) 0%,var(--red) 45%,var(--deep) 100%)}
 .hero>svg.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;min-height:min(86svh,680px);padding-block:40px}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;min-height:min(88svh,720px);padding-block:36px 96px}
 .hero h1{font-size:clamp(64px,9vw,112px);line-height:.92;text-shadow:0 4px 0 rgba(0,0,0,.18)}
 .hero h1 span{color:var(--gold)}
 .lede{font-size:clamp(19px,2.2vw,24px);font-weight:500;color:var(--pink);margin:22px 0 0;line-height:1.35}
-.pill{display:inline-block;margin-top:22px;padding:10px 20px;border-radius:999px;background:#fff;color:var(--red);font-weight:700;font-size:19px;white-space:nowrap}
+.pill{display:inline-block;margin-top:22px;padding:10px 20px;border-radius:999px;background:#fff;color:var(--red);font-weight:700;font-size:19px;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .hatbox{position:relative;display:flex;justify-content:center}
-.hat{width:min(520px,100%);height:auto;overflow:visible;transform-origin:50% 88%}
+.hat{width:min(520px,100%);height:auto;overflow:visible;transform-origin:50% 88%;cursor:pointer;-webkit-user-select:none;user-select:none}
 form{display:flex;gap:10px;margin-top:26px;max-width:460px;flex-wrap:wrap}
-input{flex:1 1 220px;font:700 21px Inter,monospace;letter-spacing:.1em;text-align:center;text-transform:uppercase;padding:12px;border-radius:12px;border:0;min-height:56px;color:var(--ink);background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+input{flex:1 1 220px;font:700 21px Inter,monospace;letter-spacing:.1em;text-align:center;text-transform:uppercase;padding:12px;border-radius:12px;border:0;min-height:56px;color:var(--ink);background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:box-shadow .15s}
+input::placeholder{color:#b9bcc6}
+input:focus{outline:0;box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 4px rgba(255,210,63,.75)}
+input.bad{box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 4px #16171c;animation:nope .45s ease-in-out}
 button{font:700 18px Inter,sans-serif;min-height:56px;padding:0 26px;border-radius:12px;border:0;background:var(--gold);color:#3a2700;cursor:pointer;box-shadow:0 6px 0 #a8790f;transition:transform .08s,box-shadow .08s}
 button:active{transform:translateY(4px);box-shadow:0 2px 0 #a8790f}
 button:disabled{opacity:.7;cursor:wait}
 .msg{min-height:1.6em;margin-top:14px;font-weight:600;color:#fff}
 .card{background:var(--paper);color:var(--ink);border-radius:16px;padding:30px 26px;max-width:460px;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:12px solid var(--gold);position:relative}
 .card p{color:#5c5f6a;margin:0}
-.big{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(56px,9vw,84px);line-height:1;color:var(--red);margin:10px 0 8px}
+.big{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(56px,9vw,84px);line-height:1;color:var(--red);margin:10px 0 8px;overflow-wrap:anywhere}
 .card button{margin-top:12px;width:100%;background:var(--ink);color:#fff;box-shadow:0 5px 0 #000}
-.mine{display:flex;align-items:center;justify-content:center;margin-top:22px;min-height:56px;border-radius:12px;background:var(--gold);color:#3a2700;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 6px 0 #a8790f}
+.card button:active{box-shadow:0 1px 0 #000}
+.mine{display:flex;align-items:center;justify-content:center;margin-top:22px;min-height:56px;border-radius:12px;background:var(--gold);color:#3a2700;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 6px 0 #a8790f;transition:transform .08s,box-shadow .08s}
 .mine:active{transform:translateY(4px);box-shadow:0 2px 0 #a8790f}
 
 /* countdown */
@@ -95,29 +107,37 @@ button:disabled{opacity:.7;cursor:wait}
 section.band{padding-block:clamp(48px,7vw,88px)}
 .band h2{font-size:clamp(40px,6vw,60px)}
 .band h2 span{color:var(--goldt)}
-.sub{color:var(--mute);font-size:18px;margin:10px 0 30px;max-width:46em}
+.sub{color:var(--mute);font-size:18px;margin:10px 0 30px;max-width:46em;text-wrap:pretty}
 .alt{background:var(--bg2);border-block:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.seen{opacity:1;transform:none}
 
 /* budget bars */
 .chart{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(6px,1.6vw,16px);align-items:end;height:260px;border-bottom:2px solid var(--axis)}
-.bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.bar .v{font-weight:700;font-size:16px;white-space:nowrap;margin-bottom:6px}
-.bar .f{border-radius:8px 8px 0 0;background:linear-gradient(#c3202b,#6d0a10);transform-origin:bottom;animation:grow .9s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i)*80ms)}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;cursor:pointer}
+.bar .v{font-weight:700;font-size:16px;white-space:nowrap;margin-bottom:6px;transition:color .2s}
+.bar .f{border-radius:8px 8px 0 0;background:linear-gradient(#c3202b,#6d0a10);transform-origin:bottom;transition:filter .2s}
+.rv.seen .bar .f{animation:grow .9s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i)*80ms)}
 .bar.cur .f{background:linear-gradient(var(--gold),var(--gold2));box-shadow:0 0 30px rgba(255,210,63,.45)}
 .bar.cur .v{color:var(--goldt)}
+.bar.sel:not(.cur) .f{filter:brightness(1.35) saturate(1.1)}
+@media(hover:hover){.bar:hover .f{filter:brightness(1.2)}}
 @keyframes grow{from{transform:scaleY(0)}}
 .yrs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(6px,1.6vw,16px);margin-top:10px}
-.yr{font:700 16px Inter,sans-serif;min-height:46px;padding:0;border-radius:10px;background:transparent;color:var(--mute);border:1px solid var(--line);box-shadow:none}
+.yr{font:700 16px Inter,sans-serif;min-height:46px;padding:0;border-radius:10px;background:transparent;color:var(--mute);border:1px solid var(--line);box-shadow:none;transition:background-color .2s,color .2s,border-color .2s}
+.yr:active{transform:scale(.96);box-shadow:none}
 .yr[aria-pressed=true]{background:var(--selbg);color:var(--selfg);border-color:var(--selbg)}
-.detail{margin-top:28px}
+.detail{margin-top:28px;min-height:230px}
 .detail h3{font-size:38px}
 .detail .meta{color:var(--mute);margin:6px 0 18px;font-weight:500}
 .slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.slip{background:var(--paper);color:var(--ink);border-radius:6px;padding:16px 18px;display:flex;align-items:center;gap:12px;border:1px solid var(--pline);box-shadow:0 8px 0 var(--shadow);transform:rotate(var(--r));font-weight:600;font-size:18px}
+.slip{background:var(--paper);color:var(--ink);border-radius:6px;padding:16px 18px;display:flex;align-items:center;gap:12px;border:1px solid var(--pline);box-shadow:0 8px 0 var(--shadow);transform:rotate(var(--r));font-weight:600;font-size:18px;animation:slipIn .45s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes slipIn{from{opacity:0;transform:translateY(14px) rotate(0)}}
 .slip .to{color:var(--red);font-size:22px;line-height:1}
-.slip b:last-child{margin-left:auto;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;color:var(--red)}
+.slip .n2{margin-left:auto;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;color:var(--red)}
 .empty{color:var(--mute);font-style:italic;margin:0;font-size:18px}
-.secret{display:flex;align-items:center;gap:16px;padding:22px;border-radius:12px;border:2px dashed rgba(229,168,35,.6);color:var(--goldt);font-weight:600;font-size:18px}
+.secret{display:flex;align-items:center;gap:14px;padding:22px;border-radius:12px;border:2px dashed rgba(229,168,35,.6);color:var(--goldt);font-weight:600;font-size:18px}
+.secret svg{flex:none;width:26px;height:26px}
 
 /* stats */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin-bottom:28px}
@@ -127,30 +147,42 @@ section.band{padding-block:clamp(48px,7vw,88px)}
 .kpi span{display:block;margin-top:6px;color:var(--mute);font-weight:600;font-size:14px}
 .hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:40px}
 .hcard{background:var(--paper);color:var(--ink);border-radius:10px;padding:18px 20px;border:1px solid var(--pline);box-shadow:0 8px 0 var(--shadow)}
-.hcard h4{margin:0 0 4px;font:700 13px Inter,sans-serif;color:var(--red);text-transform:none}
-.hcard .t{font-family:"DM Serif Display",Georgia,serif;font-size:26px;line-height:1.15}
+.hcard h4{margin:0 0 4px;font:700 13px Inter,sans-serif;color:var(--red)}
+.hcard .t{font-family:"DM Serif Display",Georgia,serif;font-size:26px;line-height:1.15;text-wrap:balance}
 .hcard p{margin:6px 0 0;color:#5c5f6a;font-size:15px}
 @media(min-width:1000px){.hl{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:560px){.hl{grid-template-columns:minmax(0,1fr)}}
 .mxh{font-size:30px;margin-bottom:4px}
 .mxn{margin:0 0 14px}
-.mx{border-collapse:separate;border-spacing:4px;min-width:520px;width:100%}
-.mx th{font-weight:700;font-size:14px;color:var(--mute);padding:6px;white-space:nowrap}
+.mx{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed}
+.mx th{font-weight:700;font-size:14px;color:var(--mute);padding:6px;white-space:nowrap;transition:color .15s}
 .mx thead th{text-align:center}
-.mx tbody th{text-align:right;padding-right:10px;position:sticky;left:0;z-index:1;background:var(--bg2)}
-.mx td{height:46px;text-align:center;border-radius:8px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.2}
+.mx thead th:first-child{width:6.4em}
+.mx tbody th{text-align:right;padding-right:10px}
+.mx th.hi{color:var(--fg)}
+.mx td{height:46px;text-align:center;border-radius:8px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.25;cursor:pointer;transition:transform .12s}
+.mx td span+span{margin-left:.4em}
 .mx td.c1{background:var(--c1);color:#fff;box-shadow:none}
 .mx td.c2{background:var(--gold);color:#3a2700;box-shadow:none}
-.mx td.self{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--hatch) 6px 8px);box-shadow:none}
+.mx td.self{background:repeating-linear-gradient(45deg,transparent 0 6px,var(--hatch) 6px 8px);box-shadow:none;cursor:default}
+.mx td.sel{outline:3px solid var(--fg);outline-offset:1px}
+@media(hover:hover){.mx td:not(.self):hover{transform:scale(1.06)}}
+.mxfoot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-top:14px}
+.mxcap{margin:0;font-weight:600;min-height:1.6em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;color:var(--mute);font-size:14px;font-weight:500}
+.legend li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:16px;height:16px;border-radius:4px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line)}
+.legend .k1{background:var(--c1);box-shadow:none}
+.legend .k2{background:var(--gold);box-shadow:none}
 
 /* people */
 .people{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-.who{font:700 17px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:999px;background:transparent;color:var(--fg);border:2px solid var(--line);box-shadow:none}
+.who{font:700 17px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:999px;background:transparent;color:var(--fg);border:2px solid var(--line);box-shadow:none;transition:background-color .2s,color .2s,border-color .2s}
+.who:active{transform:scale(.96);box-shadow:none}
 .who[aria-pressed=true]{background:var(--gold);color:#3a2700;border-color:var(--gold)}
-.pgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
 .tl{list-style:none;margin:0;padding:0;position:relative}
 .tl::before{content:"";position:absolute;left:101px;top:10px;bottom:10px;width:2px;background:var(--line)}
-.tl li{display:grid;grid-template-columns:94px minmax(0,1fr);gap:16px;padding-left:0;padding:12px 0;position:relative}
+.tl li{display:grid;grid-template-columns:94px minmax(0,1fr);gap:16px;padding:12px 0;position:relative}
 .tl li::after{content:"";position:absolute;left:95px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--red2)}
 .tl li.cur::after{border-color:var(--gold);background:var(--gold)}
 .tl .y{font-family:"DM Serif Display",Georgia,serif;font-size:30px;line-height:1;padding-top:12px;text-align:right;padding-right:4px}
@@ -161,16 +193,20 @@ section.band{padding-block:clamp(48px,7vw,88px)}
 .row .na{color:var(--mute);font-style:italic;font-size:16px;grid-column:1/-1}
 .row.cur{border:2px dashed rgba(229,168,35,.6);background:transparent}
 .row.cur .na{color:var(--goldt);font-style:normal;font-weight:600}
+#side{position:sticky;top:calc(76px + env(safe-area-inset-top,0px))}
 .panel{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
 .panel h3{font-size:26px;margin-bottom:12px}
 .stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:500}
 .stat:last-child{border-bottom:0}
 .stat b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{padding:6px 12px;border-radius:999px;background:var(--surf2);font-weight:600}
+.tag{padding:6px 12px;border-radius:999px;background:var(--surf2);font-weight:600;color:inherit;text-decoration:none}
 .tag.g{background:rgba(229,168,35,.18);color:var(--goldt)}
 .note{color:var(--mute);font-size:14px;margin:10px 0 0}
-footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:14px;text-align:center}
+footer{padding:44px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--pink);font-size:14px;text-align:center;background:radial-gradient(ellipse 80% 140% at 50% 0%,var(--red) 0%,var(--deep) 100%)}
+footer .fj{font-family:"DM Serif Display",Georgia,serif;font-size:34px;color:#fff;margin:0 0 8px}
+footer p{margin:0 0 12px}
+footer a{color:var(--gold);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
 
 /* animation bits */
 #fly{transform-box:fill-box;transform-origin:center;opacity:0}
@@ -193,55 +229,67 @@ footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0px));color:var(--m
 @keyframes flash{0%{opacity:.85}100%{opacity:0}}
 body.shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:none}20%{transform:translate(-6px,4px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(3px,3px)}}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
-.flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.6;animation:fall linear infinite;pointer-events:none}
-@keyframes fall{to{transform:translate(var(--dx),110vh)}}
+#fx,#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{z-index:15}
+#snow{z-index:11}
 .burst{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes twinkle{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.45;transform:scale(.9)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flake{display:none}#fly{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 @media(max-width:860px){
-  .hero .in{grid-template-columns:minmax(0,1fr);text-align:center;min-height:0;padding-block:20px 44px}
+  .hero .in{grid-template-columns:minmax(0,1fr);text-align:center;min-height:0;padding-block:20px 84px}
   .hatbox{order:-1}.hat{width:min(360px,86%)}
-  form,.card{margin-left:auto;margin-right:auto}
+  form,.card,.cd{margin-left:auto;margin-right:auto}
   .pgrid{grid-template-columns:minmax(0,1fr)}
+  #side{position:static}
 }
 @media(max-width:560px){
-  nav .in{min-height:52px;gap:4px}
-  nav .bt{display:none}nav .ico{display:block;width:30px;height:30px}
-  nav a{font-size:15px;padding:0 10px}nav .l{display:none}nav .s{display:inline}
-  .theme{width:40px;height:40px}
-  .hero .in{padding-block:8px 36px;gap:8px}
+  nav .in{min-height:52px;gap:6px}
+  nav b{display:none}.links{margin-right:auto}
+  nav a{padding:0 9px}nav .l{display:none}nav .s{display:inline}
+  .ib{width:38px;height:38px}
+  .hero .in{padding-block:8px 64px;gap:8px}
   .hero h1{font-size:clamp(52px,16vw,72px)}
   .lede{margin-top:14px;font-size:18px}.pill{margin-top:16px;font-size:17px}
   .hat{width:min(300px,74%)}
+  form{flex-direction:column}form input,form button{flex:none;width:100%}input{font-size:20px;letter-spacing:.06em}
   .tiles{gap:8px}.tiles b{font-size:30px}.cd{margin-top:24px}
   section.band{padding-block:44px}
   .sub{font-size:16px;margin-bottom:22px}
-  .slips{grid-template-columns:minmax(0,1fr);gap:12px}.slip{font-size:17px}.slip b:last-child{font-size:23px}
-  .who{min-height:44px;padding:0 16px;font-size:16px}
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:14px}.kpi b{font-size:26px}.kpi span{font-size:13px}
-  .hcard .t{font-size:22px}
-  .panel{padding:18px}
-  form{flex-direction:column}form input,form button{flex:none;width:100%}input{font-size:20px;letter-spacing:.06em}
   .bar .v{font-size:12px}.bar .v small{display:none}.chart{height:200px}
   .yr{font-size:13px}
+  .detail{min-height:0}
+  .slips{grid-template-columns:minmax(0,1fr);gap:12px}.slip{font-size:17px}.slip .n2{font-size:23px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:14px}.kpi b{font-size:26px}.kpi span{font-size:13px}
+  .hl{grid-template-columns:minmax(0,1fr)}.hcard .t{font-size:22px}
+  .mxh{font-size:26px}
+  .mx{border-spacing:3px}
+  .mx thead th{padding:0 0 6px;vertical-align:bottom;font-size:13px}
+  .mx thead th span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);line-height:1}
+  .mx thead th:first-child{width:4.9em}
+  .mx tbody th{font-size:13px;padding:0 6px 0 0}
+  .mx td{height:44px;font-size:12.5px;border-radius:7px;line-height:1.2}
+  .mx td span{display:block}.mx td span+span{margin-left:0}
+  .mxfoot{flex-direction:column;align-items:flex-start}
+  .who{min-height:44px;padding:0 16px;font-size:16px}
   .tl::before{left:67px}.tl li{grid-template-columns:62px minmax(0,1fr);gap:12px}.tl li::after{left:61px}
   .tl .y{font-size:22px}
-  .row{grid-template-columns:minmax(0,1fr)}
+  .row{padding:12px 14px}.row div b{font-size:21px}
+  .panel{padding:18px}
 }
 </style>
 </head>
 <body>
-<nav><div class="in">
-  <b><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><path d="M28 38 L32 82 Q50 90 68 82 L72 38Z" fill="#1b1b22"/><path d="M29 46 L71 46 L70 56 Q50 61 30 56Z" fill="#7a0a10"/><ellipse cx="50" cy="37" rx="42" ry="9" fill="#0c0c10"/><rect x="43" y="10" width="12" height="26" rx="2" fill="#fff"/></svg><span class="bt">Secret Santa <span>2026</span></span></b>
+<nav id="nav"><div class="in">
+  <b><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 38 L32 82 Q50 90 68 82 L72 38Z" fill="#1b1b22"/><path d="M29 46 L71 46 L70 56 Q50 61 30 56Z" fill="#7a0a10"/><ellipse cx="50" cy="37" rx="42" ry="9" fill="#0c0c10"/><rect x="43" y="10" width="12" height="26" rx="2" fill="#fff"/></svg><span>Secret Santa <span>2026</span></span></b>
   <div class="links">
     <a href="#draga" data-nav="draga">Draga</a>
     <a href="#sagan" data-nav="sagan">Sagan</a>
     <a href="#stats" data-nav="stats"><span class="l">Tölfræði</span><span class="s">Tölur</span></a>
     <a href="#folk" data-nav="folk"><span class="l">Hver og einn</span><span class="s">Fólk</span></a>
   </div>
-  <button class="theme" id="theme" type="button" aria-label="Skipta um ljóst og dökkt útlit"><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
+  <button class="ib" id="snowBtn" type="button" aria-pressed="true" aria-label="Snjókoma"><svg id="snowIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
+  <button class="ib" id="theme" type="button" aria-label="Skipta um ljóst og dökkt útlit"><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
 </div></nav>
 
 <header class="hero" id="draga">
@@ -298,6 +346,8 @@ body.shake{animation:shake .4s}
   </div>
 </header>
 
+<noscript><p style="padding:24px;text-align:center">Þessi síða þarf JavaScript til að opna lykilinn og sýna söguna.</p></noscript>
+
 <section class="band" id="sagan">
   <div class="in">
     <h2>Sagan</h2>
@@ -314,9 +364,19 @@ body.shake{animation:shake .4s}
     <p class="sub" id="statsLead">Allt reiknað út frá skráðum árum.</p>
     <div class="kpis" id="kpis"></div>
     <div class="hl" id="hl"></div>
-    <h3 class="mxh">Hver hefur gefið hverjum</h3>
-    <p class="note mxn">Lína er sá sem gaf, dálkur sá sem fékk. Tölurnar eru árin.</p>
-    <div class="scroll"><table class="mx" id="mx"></table></div>
+    <div id="mxblock">
+      <h3 class="mxh">Hver hefur gefið hverjum</h3>
+      <p class="note mxn">Lína er sá sem gaf, dálkur sá sem fékk. Tölurnar eru árin. Ýttu á reit til að sjá nánar.</p>
+      <table class="mx" id="mx"></table>
+      <div class="mxfoot">
+        <p class="mxcap" id="mxcap" aria-live="polite"></p>
+        <ul class="legend" aria-label="Skýringar">
+          <li><i class="k1"></i>Einu sinni</li>
+          <li><i class="k2"></i>Tvisvar eða oftar</li>
+          <li><i></i>Aldrei</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -325,16 +385,21 @@ body.shake{animation:shake .4s}
     <h2>Hver og <span>einn</span></h2>
     <p class="sub">Veldu manneskju og sjáðu hverjum hún hefur gefið og frá hverjum hún hefur fengið, ár fyrir ár.</p>
     <div class="people" id="people" role="group" aria-label="Veldu manneskju"></div>
-    <div class="pgrid">
+    <div class="pgrid" id="pgrid">
       <ol class="tl" id="tl"></ol>
       <aside id="side"></aside>
     </div>
   </div>
 </section>
 
-<footer>Engin pör frá 2021 og 2022 eru skráð. Pörin í ár eru dulkóðuð og sjást hvergi.</footer>
+<footer><div class="in">
+  <p class="fj">Gleðileg jól</p>
+  <p>Engin pör frá 2021 og 2022 eru skráð. Pörin í ár eru dulkóðuð og sjást hvergi.</p>
+  <a href="#draga">Aftur efst ↑</a>
+</div></footer>
 
-<canvas id="fx"></canvas>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div class="flash" id="flash"></div>
 <script>
 {
@@ -347,39 +412,47 @@ const num = n => Number(n).toLocaleString("de-DE");
 const kr = n => num(n) + " kr";
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").replace(/ö/g, "o").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-let data = null, hist = null, person = null;
+const plink = (name, cls) => { const a = el("a", "pl" + (cls ? " " + cls : ""), name); a.href = "#" + slug(name); return a; };
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+const isLight = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")) === "light";
+let data = null, hist = null, person = null, busy = false;
 
-/* ---------- hero decoration: snow, bursts, confetti (same recipe as the preview image) ---------- */
+/* ---------- hero decoration, drawn at the hero's real size: stars, bursts, confetti, snow bank ---------- */
 {
-  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const C = ["#ffd23f", "#ffffff", "#ff8a8a", "#3ddc84", "#7fd4ff", "#e5a823"];
-  const bg = $("bg"), W = 1200, H = 680;
-  bg.setAttribute("viewBox", `0 0 ${W} ${H}`); bg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-  let out = "";
-  for (let i = 0; i < 90; i++) out += `<circle cx="${rnd() * W}" cy="${rnd() * H}" r="${1 + rnd() * 2.5}" fill="#fff" opacity="${.15 + rnd() * .35}"/>`;
-  const burst = (x, y, R, n, col, d) => {
-    let g = `<g class="burst" style="--d:${d}s" stroke-linecap="round">`;
-    for (let i = 0; i < n; i++) {
-      const a = i / n * Math.PI * 2 + rnd() * .1, r1 = R * (.25 + rnd() * .15), r2 = R * (.75 + rnd() * .3), c = i % 2 ? col : "#fff";
-      g += `<line x1="${x + Math.cos(a) * r1}" y1="${y + Math.sin(a) * r1}" x2="${x + Math.cos(a) * r2}" y2="${y + Math.sin(a) * r2}" stroke="${c}" stroke-width="${2 + rnd() * 2.5}"/>`;
-      g += `<circle cx="${x + Math.cos(a) * (r2 + 8)}" cy="${y + Math.sin(a) * (r2 + 8)}" r="${2.5 + rnd() * 2.5}" fill="${c}"/>`;
+  const bg = $("bg"), hero = $("draga");
+  let lastW = 0, lastH = 0;
+  const draw = () => {
+    const W = hero.clientWidth, H = hero.clientHeight;
+    if (!W || (W === lastW && H === lastH)) return;
+    lastW = W; lastH = H;
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const wide = W >= 860, f = n => n.toFixed(1);
+    bg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    let out = "";
+    for (let i = 0, n = Math.round(W * H / 9000); i < n; i++) out += `<circle cx="${f(rnd() * W)}" cy="${f(rnd() * H)}" r="${f(1 + rnd() * 2.2)}" fill="#fff" opacity="${f(.12 + rnd() * .3)}"/>`;
+    const burst = (x, y, R, n, col, d) => {
+      let g = `<g class="burst" style="--d:${d}s" stroke-linecap="round">`;
+      for (let i = 0; i < n; i++) {
+        const a = i / n * Math.PI * 2 + rnd() * .1, r1 = R * (.25 + rnd() * .15), r2 = R * (.75 + rnd() * .3), c = i % 2 ? col : "#fff";
+        g += `<line x1="${f(x + Math.cos(a) * r1)}" y1="${f(y + Math.sin(a) * r1)}" x2="${f(x + Math.cos(a) * r2)}" y2="${f(y + Math.sin(a) * r2)}" stroke="${c}" stroke-width="${f(R / 40 + rnd() * R / 38)}"/>`;
+        g += `<circle cx="${f(x + Math.cos(a) * (r2 + R / 12))}" cy="${f(y + Math.sin(a) * (r2 + R / 12))}" r="${f(R / 38 + rnd() * R / 38)}" fill="${c}"/>`;
+      }
+      return g + `<circle cx="${f(x)}" cy="${f(y)}" r="${f(R * .12)}" fill="#fff"/></g>`;
+    };
+    if (wide) out += burst(W * .93, H * .17, 95, 26, "#ffd23f", 0) + burst(W * .56, H * .13, 58, 20, "#7fd4ff", .8) + burst(W * .965, H * .66, 66, 22, "#3ddc84", 1.6) + burst(W * .6, H * .9, 40, 16, "#7fd4ff", 2.2);
+    else out += burst(W * .9, 70, Math.min(60, W * .15), 20, "#ffd23f", 0) + burst(W * .08, 48, Math.min(40, W * .1), 16, "#7fd4ff", .9);
+    for (let i = 0, n = wide ? 46 : 24; i < n; i++) {
+      const x = wide ? W * (.57 + rnd() * .36) : W * (.08 + rnd() * .84), y = wide ? H * (.05 + rnd() * .42) : 10 + rnd() * 210, c = C[i % C.length];
+      out += `<rect x="${f(x)}" y="${f(y)}" width="${f(8 + rnd() * 8)}" height="${f(5 + rnd() * 4)}" fill="${c}" transform="rotate(${f(rnd() * 360)} ${f(x)} ${f(y)})"/>`;
     }
-    return g + `<circle cx="${x}" cy="${y}" r="${R * .12}" fill="#fff"/></g>`;
+    const h = wide ? 62 : 40, B = H + 2;
+    out += `<path d="M0 ${B}V${f(H - h * .5)}Q${f(W * .16)} ${f(H - h * 1.3)} ${f(W * .36)} ${f(H - h * .66)}T${f(W * .7)} ${f(H - h * .82)}T${W} ${f(H - h * .45)}V${B}Z" fill="#fff" opacity=".2"/>`;
+    out += `<path d="M0 ${B}V${f(H - h * .28)}Q${f(W * .24)} ${f(H - h)} ${f(W * .5)} ${f(H - h * .4)}T${W} ${f(H - h * .58)}V${B}Z" style="fill:var(--bg);transition:fill .3s"/>`;
+    bg.innerHTML = out;
   };
-  out += burst(1090, 110, 95, 26, "#ffd23f", 0) + burst(700, 80, 60, 20, "#7fd4ff", .8) + burst(1140, 500, 70, 22, "#3ddc84", 1.6) + burst(560, 600, 45, 16, "#ffd23f", 2.2) + burst(80, 620, 55, 18, "#7fd4ff", 1.1);
-  for (let i = 0; i < 46; i++) {
-    const x = 720 + rnd() * 340, y = 40 + rnd() * 300, c = C[i % C.length];
-    out += `<rect x="${x}" y="${y}" width="${8 + rnd() * 8}" height="${5 + rnd() * 4}" fill="${c}" transform="rotate(${rnd() * 360} ${x} ${y})"/>`;
-  }
-  bg.innerHTML = out;
-  if (!calm) {
-    const hero = $("draga");
-    for (let i = 0, n = innerWidth < 600 ? 14 : 28; i < n; i++) {
-      const f = el("i", "flake"); const s = 3 + Math.random() * 5;
-      f.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;--dx:${(Math.random() - .5) * 120}px;animation-duration:${8 + Math.random() * 10}s;animation-delay:${-Math.random() * 18}s`;
-      hero.append(f);
-    }
-  }
+  draw();
+  const heroRO = new ResizeObserver(draw); heroRO.observe(hero);
 }
 
 /* ---------- light / dark toggle ---------- */
@@ -387,16 +460,61 @@ let data = null, hist = null, person = null;
   const root = document.documentElement, mq = matchMedia("(prefers-color-scheme: light)");
   const SUN = '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>';
   const MOON = '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>';
-  const current = () => root.dataset.theme || (mq.matches ? "light" : "dark");
-  const paint = () => { const dark = current() === "dark"; $("themeIco").innerHTML = dark ? SUN : MOON; $("theme").setAttribute("aria-label", dark ? "Skipta í ljóst útlit" : "Skipta í dökkt útlit"); };
+  const paint = () => { const dark = !isLight(); $("themeIco").innerHTML = dark ? SUN : MOON; $("theme").setAttribute("aria-label", dark ? "Skipta í ljóst útlit" : "Skipta í dökkt útlit"); };
   $("theme").addEventListener("click", () => {
-    const next = current() === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try { localStorage.setItem("ss-theme", next); } catch (e) {}
-    paint();
+    const next = isLight() ? "dark" : "light";
+    root.dataset.theme = next; store.set("ss-theme", next); paint();
   });
   mq.addEventListener?.("change", paint);
   paint();
+}
+
+/* ---------- snowfall over the whole page, switched from the nav ---------- */
+{
+  const sc = $("snow"), sx = sc.getContext("2d"), btn = $("snowBtn"), hero = $("draga");
+  const FLAKE = '<path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 4.2 12 6.6l2.5-2.4M9.5 19.8 12 17.4l2.5 2.4"/>';
+  let flakes = [], on = false, raf = 0, last = 0;
+  const make = any => ({x: Math.random() * innerWidth, y: any ? Math.random() * innerHeight : -8, r: 1 + Math.random() * 2.6, v: 18 + Math.random() * 40, ph: Math.random() * 6.28, sw: .4 + Math.random() * .9, a: .35 + Math.random() * .5});
+  const fit = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    sc.width = innerWidth * d; sc.height = innerHeight * d; sx.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.round(Math.min(90, innerWidth * innerHeight / 13000));
+    while (flakes.length < n) flakes.push(make(true));
+    flakes.length = n;
+  };
+  const frame = t => {
+    raf = 0;
+    if (!on || document.hidden) return;
+    const dt = Math.min((t - last) / 1000 || 0, .05); last = t;
+    const W = innerWidth, H = innerHeight, light = isLight(), heroBottom = light ? hero.getBoundingClientRect().bottom : 0;
+    sx.clearRect(0, 0, W, H);
+    // On the white sections of the light theme, white flakes would vanish: draw them in a soft winter blue there.
+    for (const p of flakes) {
+      p.y += p.v * dt; p.ph += p.sw * dt; p.x += Math.sin(p.ph) * 14 * dt;
+      if (p.y > H + 8) Object.assign(p, make(false));
+      if (p.x < -8) p.x = W + 8; else if (p.x > W + 8) p.x = -8;
+      sx.globalAlpha = p.a;
+      sx.fillStyle = light && p.y > heroBottom ? "#9fb4d6" : "#fff";
+      sx.beginPath(); sx.arc(p.x, p.y, p.r, 0, 6.3); sx.fill();
+    }
+    sx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  };
+  const start = () => { if (on && !raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const set = (v, save) => {
+    on = v;
+    btn.setAttribute("aria-pressed", String(on));
+    btn.setAttribute("aria-label", on ? "Slökkva á snjókomu" : "Kveikja á snjókomu");
+    $("snowIco").innerHTML = FLAKE + (on ? "" : '<path d="M4 4l16 16" stroke-width="2.4"/>');
+    if (save) store.set("ss-snow", on ? "on" : "off");
+    if (on) start(); else { cancelAnimationFrame(raf); raf = 0; sx.clearRect(0, 0, innerWidth, innerHeight); }
+  };
+  addEventListener("resize", fit);
+  document.addEventListener("visibilitychange", start);
+  btn.addEventListener("click", () => set(!on, true));
+  fit();
+  const saved = store.get("ss-snow");
+  set(saved ? saved === "on" : !calm, false);
 }
 
 /* ---------- fireworks ---------- */
@@ -405,13 +523,13 @@ const COLORS = ["#ffd23f", "#ff4d4d", "#ffffff", "#3ddc84", "#e5a823", "#7fd4ff"
 let parts = [], running = false;
 function size() { const d = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * d; cv.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); }
 addEventListener("resize", size); size();
-function burst(x, y, n = 90, power = 7) {
+function burst(x, y, n = 90, power = 7, confetti = 26) {
   const c1 = COLORS[Math.random() * COLORS.length | 0], c2 = COLORS[Math.random() * COLORS.length | 0];
   for (let i = 0; i < n; i++) {
     const a = Math.random() * Math.PI * 2, s = power * (0.35 + Math.random() * 0.75);
     parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, decay: 0.008 + Math.random() * 0.012, c: i % 2 ? c1 : c2, r: 1.6 + Math.random() * 2.2, spark: Math.random() < .3});
   }
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < confetti; i++) {
     const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, s = power * (0.6 + Math.random() * 0.6);
     parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, decay: 0.006, c: COLORS[i % COLORS.length], r: 4, conf: true, rot: Math.random() * 6, vr: (Math.random() - .5) * .4});
   }
@@ -424,7 +542,7 @@ function tick() {
     p.x += p.vx; p.y += p.vy; p.life -= p.decay;
     cx.globalAlpha = Math.max(p.life, 0); cx.fillStyle = p.c;
     if (p.conf) { p.rot += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r * Math.abs(Math.cos(p.rot * 2)) + 1); cx.restore(); }
-    else { cx.globalCompositeOperation = "lighter"; cx.beginPath(); cx.arc(p.x, p.y, p.spark && Math.random() < .5 ? p.r * 2 : p.r, 0, 7); cx.fill(); cx.globalCompositeOperation = "source-over"; }
+    else { cx.beginPath(); cx.arc(p.x, p.y, p.spark && Math.random() < .5 ? p.r * 2 : p.r, 0, 7); cx.fill(); }
   }
   cx.globalAlpha = 1;
   parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 20);
@@ -432,13 +550,14 @@ function tick() {
 }
 function restart(node, c) { node.classList.remove(c); void node.getBoundingClientRect(); node.classList.add(c); }
 function hatClass(c) { const h = $("hat"); h.classList.remove("idle", "rattle", "nope", "pop"); void h.getBoundingClientRect(); h.classList.add(c || "idle"); }
+const hatTop = () => { const r = $("hat").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * 0.3]; };
 async function celebrate() {
   if (calm) return;
-  const r = $("hat").getBoundingClientRect(), hx = r.left + r.width / 2, hy = r.top + r.height * 0.3;
   hatClass("pop");
   await wait(450);
   restart($("flash"), "on"); restart(document.body, "shake");
-  burst(hx, hy, 140, 9);
+  navigator.vibrate?.([30, 50, 30, 50, 80]);
+  burst(...hatTop(), 140, 9);
   (async () => {
     for (let i = 0; i < 6; i++) {
       await wait(260 + Math.random() * 220);
@@ -447,26 +566,32 @@ async function celebrate() {
     await wait(800); hatClass("");
   })();
 }
+// Tap the hat: a little shake and a puff of confetti.
+$("hat").addEventListener("click", async () => {
+  if (busy || calm) return;
+  busy = true; hatClass("rattle");
+  await wait(420);
+  burst(...hatTop(), 36, 5, 18); hatClass(""); busy = false;
+});
 
 /* ---------- countdown to aðfangadagur kl. 18 (Reykjavík = UTC all year) ---------- */
 {
   const pad = n => String(n).padStart(2, "0");
-  function target(now) {
+  const target = now => {
     const y = now.getUTCFullYear();
-    const t = Date.UTC(y, 11, 24, 18);
-    return now.getTime() < Date.UTC(y, 11, 27) ? t : Date.UTC(y + 1, 11, 24, 18);
-  }
-  function tickCd() {
-    const now = new Date(), t = target(now), ms = t - now.getTime();
+    return now.getTime() < Date.UTC(y, 11, 27) ? Date.UTC(y, 11, 24, 18) : Date.UTC(y + 1, 11, 24, 18);
+  };
+  const tickCd = () => {
+    const now = new Date(), ms = target(now) - now.getTime();
     if (ms <= 0) { $("cd").classList.add("done"); $("cdl").textContent = "Gleðileg jól!"; return; }
-    $("cd").classList.remove("done");
+    $("cd").classList.remove("done"); $("cdl").textContent = "Til aðfangadags kl. 18";
     const s = Math.floor(ms / 1000);
     $("cdD").textContent = Math.floor(s / 86400);
     $("cdH").textContent = pad(Math.floor(s / 3600) % 24);
     $("cdM").textContent = pad(Math.floor(s / 60) % 60);
     $("cdS").textContent = pad(s % 60);
     $("tiles").setAttribute("aria-label", `${Math.floor(s / 86400)} dagar til aðfangadags`);
-  }
+  };
   tickCd(); setInterval(tickCd, 1000);
 }
 
@@ -477,31 +602,35 @@ fetch("history.json", {cache: "no-store"}).then(r => r.json()).then(h => { hist 
   .catch(() => { $("detail").textContent = "Gat ekki sótt söguna."; });
 
 /* ---------- history by year ---------- */
+const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function renderHistory() {
   const ys = hist.years, max = Math.max(...ys.map(y => y.budget)), first = ys[0], last = ys[ys.length - 1];
   for (const e of [$("bars"), $("yrs")]) e.style.setProperty("--n", ys.length);
   $("pill").textContent = "Budget " + kr(last.budget);
   $("lead").textContent = `Byrjuðum á ${kr(first.budget)} árið ${first.year} og bætum ${kr(hist.step)} við á hverju ári. Í ár er það ${kr(last.budget)}.`;
-  $("bars").innerHTML = ys.map((y, i) => `<div class="bar${y.current ? " cur" : ""}" style="--i:${i}"><div class="v">${num(y.budget)}<small> kr</small></div><div class="f" style="height:${(y.budget / max) * 80}%"></div></div>`).join("");
+  $("bars").innerHTML = ys.map((y, i) => `<div class="bar${y.current ? " cur" : ""}" data-y="${y.year}" style="--i:${i}"><div class="v">${num(y.budget)}<small> kr</small></div><div class="f" style="height:${(y.budget / max) * 80}%"></div></div>`).join("");
   $("yrs").innerHTML = ys.map(y => `<button class="yr" type="button" data-y="${y.year}" aria-pressed="false">${y.year}</button>`).join("");
   const lastWithPairs = [...ys].reverse().find(y => y.pairs);
   showYear((lastWithPairs || last).year);
 }
 function showYear(year) {
   const y = hist.years.find(v => v.year === year);
+  if (!y) return;
   for (const b of $("yrs").children) b.setAttribute("aria-pressed", String(+b.dataset.y === year));
+  for (const b of $("bars").children) b.classList.toggle("sel", +b.dataset.y === year);
   const d = $("detail"); d.innerHTML = "";
   d.append(el("h3", "", String(y.year)), el("p", "meta", `Budget ${kr(y.budget)}`));
-  if (y.current) { d.append(el("div", "secret", "Leyndarmál þar til gjafirnar eru opnaðar.")); return; }
+  if (y.current) { const s = el("div", "secret"); s.innerHTML = LOCK; s.append(el("span", "", "Leyndarmál þar til gjafirnar eru opnaðar.")); d.append(s); return; }
   if (!y.pairs) { d.append(el("p", "empty", "Engin skráning til fyrir þetta ár.")); return; }
   const g = el("div", "slips");
   y.pairs.forEach(([a, b], i) => {
-    const s = el("div", "slip"); s.style.setProperty("--r", `${((i * 37) % 7) - 3}deg`);
-    s.append(el("b", "", a), el("span", "to", "→"), el("b", "", b)); g.append(s);
+    const s = el("div", "slip"); s.style.setProperty("--r", `${((i * 37) % 7) - 3}deg`); s.style.setProperty("--i", i);
+    s.append(plink(a), el("span", "to", "→"), plink(b, "n2")); g.append(s);
   });
   d.append(g);
 }
 $("yrs").addEventListener("click", e => { const b = e.target.closest(".yr"); if (b) showYear(+b.dataset.y); });
+$("bars").addEventListener("click", e => { const b = e.target.closest(".bar"); if (b) showYear(+b.dataset.y); });
 
 /* ---------- group stats ---------- */
 function renderStats() {
@@ -538,23 +667,37 @@ function renderStats() {
   for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) if (!und[key(ps[i], ps[j])]) never.push(`${ps[i]} & ${ps[j]}`);
   cards.push(card("Aldrei dregin saman", never.length ? never.join(", ") : "Allir hafa lent saman", never.length ? "Hvorugur hefur nokkurn tíma fengið hinn." : ""));
   $("hl").replaceChildren(...cards);
+
+  // who-gave-whom grid
   const short = y => "’" + String(y).slice(2);
-  const head = el("tr"); head.append(el("th", "", ""));
-  ps.forEach(p => head.append(el("th", "", p)));
+  const head = el("tr"); head.append(el("th"));
+  ps.forEach(p => { const th = el("th"); th.scope = "col"; th.append(el("span", "", p)); head.append(th); });
   const thead = el("thead"); thead.append(head);
   const tb = el("tbody");
   for (const g of ps) {
-    const tr = el("tr"); tr.append(el("th", "", g));
+    const tr = el("tr"); const rh = el("th", "", g); rh.scope = "row"; tr.append(rh);
     for (const r of ps) {
       const ys = dir[g + "→" + r] || [];
-      const td = el("td", g === r ? "self" : ys.length > 1 ? "c2" : ys.length ? "c1" : "", ys.map(short).join(" "));
-      if (g !== r) td.title = ys.length ? `${g} → ${r}: ${ys.join(", ")}` : `${g} hefur aldrei gefið ${r}`;
+      const td = el("td", g === r ? "self" : ys.length > 1 ? "c2" : ys.length ? "c1" : "");
+      ys.forEach(y => td.append(el("span", "", short(y))));
+      if (g !== r) { td.dataset.g = g; td.dataset.r = r; td.dataset.y = ys.join(" og "); }
       tr.append(td);
     }
     tb.append(tr);
   }
   $("mx").replaceChildren(thead, tb);
+  const first = $("mx").querySelector("td.c2") || $("mx").querySelector("td.c1");
+  if (first) pickCell(first);
 }
+function pickCell(td) {
+  const mx = $("mx");
+  for (const c of mx.querySelectorAll(".sel,.hi")) c.classList.remove("sel", "hi");
+  td.classList.add("sel");
+  td.parentElement.cells[0].classList.add("hi");
+  mx.tHead.rows[0].cells[td.cellIndex].classList.add("hi");
+  $("mxcap").textContent = `${td.dataset.g} → ${td.dataset.r}: ${td.dataset.y || "aldrei"}`;
+}
+$("mx").addEventListener("click", e => { const td = e.target.closest("td"); if (td && td.dataset.g) pickCell(td); });
 
 /* ---------- per person ---------- */
 function allPeople() {
@@ -563,8 +706,7 @@ function allPeople() {
   return [...s].sort((a, b) => a.localeCompare(b, "is"));
 }
 function renderPeople() {
-  $("people").innerHTML = allPeople().map(p => `<button class="who" type="button" data-p="${slug(p)}" aria-pressed="false"></button>`).join("");
-  allPeople().forEach((p, i) => { $("people").children[i].textContent = p; });
+  $("people").replaceChildren(...allPeople().map(p => { const b = el("button", "who", p); b.type = "button"; b.dataset.p = slug(p); b.setAttribute("aria-pressed", "false"); return b; }));
 }
 function showPerson(p) {
   person = p;
@@ -581,9 +723,8 @@ function showPerson(p) {
       const m = new Map(y.pairs), to = m.get(p), from = (y.pairs.find(([, r]) => r === p) || [])[0];
       if (!to && !from) row.append(el("div", "na", "Ekki með þetta ár."));
       else {
-        const a = el("div"); a.append(el("span", "", "Gaf"), el("b", "", to || "–"));
-        const b = el("div"); b.append(el("span", "", "Fékk frá"), el("b", "", from || "–"));
-        row.append(a, b);
+        const cell = (label, name) => { const d = el("div"), b = el("b"); b.append(name ? plink(name) : "–"); d.append(el("span", "", label), b); return d; };
+        row.append(cell("Gaf", to), cell("Fékk frá", from));
         if (to) gaveTo.push(to); if (from) gotFrom.push(from);
       }
     }
@@ -591,21 +732,23 @@ function showPerson(p) {
   }
   const side = $("side"); side.innerHTML = "";
   const others = allPeople().filter(x => x !== p);
-  const recorded = hist.years.filter(y => y.pairs && y.pairs.some(([a]) => a === p)).length;
+  const mine = hist.years.filter(y => y.pairs && y.pairs.some(([a]) => a === p));
   const s = el("div", "panel"); s.append(el("h3", "", p));
   const stat = (k, v) => { const r = el("div", "stat"); r.append(el("span", "", k), el("b", "", v)); return r; };
-  const spent = hist.years.filter(y => y.pairs && y.pairs.some(([a]) => a === p)).reduce((t, y) => t + y.budget, 0);
-  s.append(stat("Skráð ár", String(recorded)), stat("Budget samtals (skráð ár)", kr(spent)), stat("Ólíkir sem hafa fengið gjöf", String(new Set(gaveTo).size)));
+  s.append(stat("Skráð ár", String(mine.length)), stat("Budget samtals (skráð ár)", kr(mine.reduce((t, y) => t + y.budget, 0))), stat("Ólíkir sem hafa fengið gjöf", String(new Set(gaveTo).size)));
   side.append(s);
+  const tag = (name, cls, label) => { const a = plink(name, "tag" + (cls ? " " + cls : "")); if (label) a.textContent = label; return a; };
   const left = others.filter(o => !gaveTo.includes(o));
   const t1 = el("div", "panel"); t1.append(el("h3", "", "Hefur ekki gefið enn"));
-  const g1 = el("div", "tags"); (left.length ? left : ["Öllum!"]).forEach(n => g1.append(el("span", "tag g", n))); t1.append(g1);
-  t1.append(el("p", "note", "Miðað við skráð ár. Síðasta ár er alltaf útilokað í drættinum."));
+  const g1 = el("div", "tags");
+  if (left.length) left.forEach(n => g1.append(tag(n, "g"))); else g1.append(el("span", "tag g", "Búinn með alla!"));
+  t1.append(g1, el("p", "note", "Miðað við skráð ár. Síðasta ár er alltaf útilokað í drættinum."));
   side.append(t1);
   const fromCount = {}; gotFrom.forEach(n => fromCount[n] = (fromCount[n] || 0) + 1);
   const t2 = el("div", "panel"); t2.append(el("h3", "", "Hefur fengið frá"));
-  const g2 = el("div", "tags"); const fe = Object.entries(fromCount);
-  (fe.length ? fe : [["Engum skráð", 0]]).forEach(([n, c]) => g2.append(el("span", "tag", c > 1 ? `${n} ×${c}` : n))); t2.append(g2);
+  const g2 = el("div", "tags"), fe = Object.entries(fromCount);
+  if (fe.length) fe.forEach(([n, c]) => g2.append(tag(n, "", c > 1 ? `${n} ×${c}` : n))); else g2.append(el("span", "tag", "Engum skráð"));
+  t2.append(g2);
   side.append(t2);
 }
 $("people").addEventListener("click", e => {
@@ -613,17 +756,30 @@ $("people").addEventListener("click", e => {
   history.replaceState(null, "", "#" + b.dataset.p); showPerson(b.textContent); markNav("folk");
 });
 
-/* ---------- routing: #draga, #sagan, #folk, or #<person> ---------- */
+/* ---------- routing: #draga, #sagan, #stats, #folk, or #<person> ---------- */
 function markNav(id) { for (const a of document.querySelectorAll("nav a")) a.classList.toggle("on", a.dataset.nav === id); }
 function route() {
+  if (!hist) return;
   const h = location.hash.slice(1);
   const ps = allPeople(), match = ps.find(p => slug(p) === h);
   showPerson(match || person || ps[0]);
   if (match) { markNav("folk"); requestAnimationFrame(() => $("folk").scrollIntoView({block: "start"})); }
 }
 addEventListener("hashchange", route);
-const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) markNav(e.target.id); }, {rootMargin: "-45% 0px -50% 0px"});
-for (const id of ["draga", "sagan", "stats", "folk"]) io.observe($(id));
+// Person links anywhere on the page: always re-route, even when the hash is unchanged.
+document.addEventListener("click", e => {
+  const a = e.target.closest("a.pl"); if (!a) return;
+  e.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); route();
+});
+const navIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) markNav(e.target.id); }, {rootMargin: "-45% 0px -50% 0px"});
+for (const id of ["draga", "sagan", "stats", "folk"]) navIO.observe($(id));
+addEventListener("scroll", () => $("nav").classList.toggle("scrolled", scrollY > 8), {passive: true});
+
+/* ---------- sections ease in as they scroll into view ---------- */
+if (!calm && "IntersectionObserver" in window) {
+  const revealIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("seen"); revealIO.unobserve(e.target); } }, {rootMargin: "0px 0px -6% 0px"});
+  for (const n of document.querySelectorAll("#sagan h2,#lead,#bars,#yrs,#detail,#stats h2,#statsLead,#kpis,#hl,#mxblock,#folk h2,#folk .sub,#people,#pgrid")) { n.classList.add("rv"); revealIO.observe(n); }
+} else $("bars").classList.add("rv", "seen");
 
 /* ---------- key entry ---------- */
 const keyEl = $("key");
@@ -633,6 +789,7 @@ keyEl.addEventListener("keydown", e => {
   if (e.key === "Backspace" && p === keyEl.selectionEnd && p > 0 && keyEl.value[p - 1] === "-") keyEl.setSelectionRange(p - 1, p - 1);
 });
 keyEl.addEventListener("input", () => {
+  keyEl.classList.remove("bad");
   const p = keyEl.selectionStart ?? keyEl.value.length;
   const before = normalize(keyEl.value.slice(0, p)).length;
   const out = fmt(keyEl.value); keyEl.value = out;
@@ -640,6 +797,7 @@ keyEl.addEventListener("input", () => {
   while (i < out.length && n < before) { if (out[i] !== "-") n++; i++; }
   if (out[i] === "-" && n === before && before % 4 === 0 && before > 0) i++;
   keyEl.setSelectionRange(i, i);
+  if ($("msg").textContent) $("msg").textContent = "";
 });
 async function tryKey(key) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(normalize(key)), "PBKDF2", false, ["deriveKey"]);
@@ -651,27 +809,29 @@ async function tryKey(key) {
   }
   return null;
 }
+const refuse = text => { $("msg").textContent = text; restart(keyEl, "bad"); navigator.vibrate?.(60); };
 $("f").addEventListener("submit", async ev => {
   ev.preventDefault();
-  if (!data) return;
-  if (normalize(keyEl.value).length < 12) { $("msg").textContent = "Lykillinn er 12 stafir."; return; }
-  $("go").disabled = true; $("msg").textContent = "Hristi hattinn…";
+  if (!data || busy) return;
+  if (normalize(keyEl.value).length < 12) { refuse("Lykillinn er 12 stafir."); return; }
+  busy = true; $("go").disabled = true; $("msg").textContent = "Hristi hattinn…";
+  keyEl.blur();
   if (!calm) hatClass("rattle");
   const [r] = await Promise.all([tryKey(keyEl.value).catch(() => null), wait(calm ? 0 : 1100)]);
   $("go").disabled = false;
-  if (!r) { hatClass(calm ? "" : "nope"); setTimeout(() => hatClass(""), 500); $("msg").textContent = "Rangur lykill."; return; }
+  if (!r) { hatClass(calm ? "" : "nope"); setTimeout(() => hatClass(""), 500); refuse("Rangur lykill."); busy = false; return; }
   $("msg").textContent = "";
   await celebrate();
   const cur = hist && hist.years.find(y => y.year === r.year);
   $("hi").textContent = `Hæ ${r.giver}, þú kaupir gjöf handa`;
   $("who").textContent = r.receiver;
   $("budget").textContent = `Budget ${kr(cur ? cur.budget : r.budget)}`;
-  const known = hist && allPeople().includes(r.giver);
-  $("mine").hidden = !known;
+  $("mine").hidden = !(hist && allPeople().includes(r.giver));
   $("mine").href = "#" + slug(r.giver);
   $("ask").hidden = true; $("result").hidden = false;
   restart($("result").querySelector(".card"), "reveal");
   if (innerWidth < 860) requestAnimationFrame(() => $("result").scrollIntoView({block: "center", behavior: calm ? "auto" : "smooth"}));
+  busy = false;
 });
 $("mine").addEventListener("click", e => {
   e.preventDefault();
