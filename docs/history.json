@@ -5,13 +5,34 @@
   {
    "year": 2021,
    "budget": 2500,
-   "pairs": null,
+   "pairs": [
+    [
+     "Sindri",
+     "Breki"
+    ],
+    [
+     "Alex",
+     "Sindri"
+    ]
+   ],
+   "partial": true,
    "current": false
   },
   {
    "year": 2022,
    "budget": 3000,
-   "pairs": null,
+   "pairs": [
+    [
+     "Sindri",
+     "Sigurgeir",
+     true
+    ],
+    [
+     "Jóhann",
+     "Sindri"
+    ]
+   ],
+   "partial": true,
    "current": false
   },
   {
@@ -43,6 +64,7 @@
      "Birgir"
     ]
    ],
+   "partial": false,
    "current": false
   },
   {
@@ -74,6 +96,7 @@
      "Jóhann"
     ]
    ],
+   "partial": false,
    "current": false
   },
   {
@@ -105,12 +128,14 @@
      "Breki"
     ]
    ],
+   "partial": false,
    "current": false
   },
   {
    "year": 2026,
    "budget": 5000,
    "pairs": null,
+   "partial": false,
    "current": true
   }
  ]

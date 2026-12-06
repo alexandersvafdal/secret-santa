@@ -50,7 +50,7 @@ button,a,input{touch-action:manipulation}
 nav{position:sticky;top:0;z-index:12;color:#fff;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--deep) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);transition:box-shadow .25s}
 nav.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.28)}
 nav .in{display:flex;gap:6px;align-items:center;min-height:56px;flex-wrap:nowrap}
-nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:8px}
+nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:8px;flex:none}
 nav b svg{width:30px;height:30px}
 nav b span span{color:var(--gold)}
 .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
@@ -135,6 +135,8 @@ section.band{padding-block:clamp(48px,7vw,88px)}
 @keyframes slipIn{from{opacity:0;transform:translateY(14px) rotate(0)}}
 .slip .to{color:var(--red);font-size:22px;line-height:1}
 .slip .n2{margin-left:auto;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;color:var(--red)}
+.slip .q{margin-left:-6px;font-family:"DM Serif Display",Georgia,serif;font-size:26px;color:var(--red)}
+.note.part{margin-top:22px;font-size:15px}
 .empty{color:var(--mute);font-style:italic;margin:0;font-size:18px}
 .secret{display:flex;align-items:center;gap:14px;padding:22px;border-radius:12px;border:2px dashed rgba(229,168,35,.6);color:var(--goldt);font-weight:600;font-size:18px}
 .secret svg{flex:none;width:26px;height:26px}
@@ -236,6 +238,7 @@ body.shake{animation:shake .4s}
 @keyframes twinkle{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.45;transform:scale(.9)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+@media(max-width:780px){nav b>span{display:none}}
 @media(max-width:860px){
   .hero .in{grid-template-columns:minmax(0,1fr);text-align:center;min-height:0;padding-block:20px 84px}
   .hatbox{order:-1}.hat{width:min(360px,86%)}
@@ -366,7 +369,7 @@ body.shake{animation:shake .4s}
     <div class="hl" id="hl"></div>
     <div id="mxblock">
       <h3 class="mxh">Hver hefur gefið hverjum</h3>
-      <p class="note mxn">Lína er sá sem gaf, dálkur sá sem fékk. Tölurnar eru árin. Ýttu á reit til að sjá nánar.</p>
+      <p class="note mxn">Lína er sá sem gaf, dálkur sá sem fékk. Tölurnar eru árin, spurningarmerki þýðir óstaðfest. Ýttu á reit til að sjá nánar.</p>
       <table class="mx" id="mx"></table>
       <div class="mxfoot">
         <p class="mxcap" id="mxcap" aria-live="polite"></p>
@@ -394,7 +397,7 @@ body.shake{animation:shake .4s}
 
 <footer><div class="in">
   <p class="fj">Gleðileg jól</p>
-  <p>Engin pör frá 2021 og 2022 eru skráð. Pörin í ár eru dulkóðuð og sjást hvergi.</p>
+  <p>Fyrstu árin eru aðeins skráð að hluta. Pörin í ár eru dulkóðuð og sjást hvergi.</p>
   <a href="#draga">Aftur efst ↑</a>
 </div></footer>
 
@@ -623,11 +626,14 @@ function showYear(year) {
   if (y.current) { const s = el("div", "secret"); s.innerHTML = LOCK; s.append(el("span", "", "Leyndarmál þar til gjafirnar eru opnaðar.")); d.append(s); return; }
   if (!y.pairs) { d.append(el("p", "empty", "Engin skráning til fyrir þetta ár.")); return; }
   const g = el("div", "slips");
-  y.pairs.forEach(([a, b], i) => {
+  y.pairs.forEach(([a, b, unsure], i) => {
     const s = el("div", "slip"); s.style.setProperty("--r", `${((i * 37) % 7) - 3}deg`); s.style.setProperty("--i", i);
-    s.append(plink(a), el("span", "to", "→"), plink(b, "n2")); g.append(s);
+    s.append(plink(a), el("span", "to", "→"), plink(b, "n2"));
+    if (unsure) { const q = el("span", "q", "?"); q.title = "Óstaðfest"; s.append(q); }
+    g.append(s);
   });
   d.append(g);
+  if (y.partial) d.append(el("p", "note part", "Aðeins hluti ársins er skráður, eftir minni." + (y.pairs.some(p => p[2]) ? " Spurningarmerki þýðir óstaðfest." : "")));
 }
 $("yrs").addEventListener("click", e => { const b = e.target.closest(".yr"); if (b) showYear(+b.dataset.y); });
 $("bars").addEventListener("click", e => { const b = e.target.closest(".bar"); if (b) showYear(+b.dataset.y); });
@@ -636,10 +642,11 @@ $("bars").addEventListener("click", e => { const b = e.target.closest(".bar"); i
 function renderStats() {
   const ps = allPeople(), rec = hist.years.filter(y => y.pairs), cur = hist.years.find(y => y.current);
   const key = (a, b) => [a, b].sort((x, y) => x.localeCompare(y, "is")).join("|");
-  const dir = {}, und = {}, swaps = [];
+  const dir = {}, und = {}, swaps = [], unsure = new Set();
   for (const y of rec) {
     const m = new Map(y.pairs);
-    for (const [g, r] of y.pairs) {
+    for (const [g, r, q] of y.pairs) {
+      if (q) unsure.add(`${g}→${r}:${y.year}`);
       (dir[g + "→" + r] ||= []).push(y.year);
       (und[key(g, r)] ||= new Set()).add(y.year);
       if (m.get(r) === g && g.localeCompare(r, "is") < 0) swaps.push([g, r, y.year]);
@@ -647,7 +654,8 @@ function renderStats() {
   }
   const gifts = rec.reduce((t, y) => t + y.pairs.length, 0);
   const allYears = hist.years.reduce((t, y) => t + y.budget, 0) * ps.length;
-  $("statsLead").textContent = `Reiknað út frá ${rec.length} skráðum árum (${rec.map(y => y.year).join(", ")}).`;
+  const full = rec.filter(y => !y.partial), part = rec.filter(y => y.partial);
+  $("statsLead").textContent = `Reiknað út frá ${full.length} heilum árum (${full.map(y => y.year).join(", ")})` + (part.length ? ` og því sem vitað er um ${part.map(y => y.year).join(" og ")}.` : ".");
   const kpi = (v, l) => { const d = el("div", "kpi"); d.append(el("b", "", v), el("span", "", l)); return d; };
   $("kpis").replaceChildren(
     kpi(cur ? kr(cur.budget * ps.length) : "–", `Fer í gjafir í ár (${ps.length} × ${cur ? kr(cur.budget) : ""})`),
@@ -659,13 +667,13 @@ function renderStats() {
   const cards = [];
   const undE = Object.entries(und), maxU = Math.max(...undE.map(([, s]) => s.size));
   const top = undE.filter(([, s]) => s.size === maxU);
-  cards.push(card("Oftast dregin saman", top.map(([k]) => k.replace("|", " & ")).join(", "), `${maxU} sinnum á ${rec.length} árum, í aðra hvora áttina.`));
+  cards.push(card("Oftast dregin saman", top.map(([k]) => k.replace("|", " & ")).join(", "), `${maxU} sinnum, í aðra hvora áttina.`));
   const rep = Object.entries(dir).filter(([, ys]) => ys.length > 1);
   cards.push(card("Sami aftur", rep.length ? rep.map(([k]) => k.replace("→", " → ")).join(", ") : "Enginn", rep.length ? rep.map(([k, ys]) => `${k.split("→")[0]}: ${ys.join(" og ")}`).join(". ") + "." : "Enginn hefur dregið sama nafn tvisvar."));
   cards.push(card("Skiptust á", swaps.length ? swaps.map(([a, b]) => `${a} & ${b}`).join(", ") : "Engin", swaps.length ? swaps.map(([a, b, y]) => `${a} & ${b} árið ${y}`).join(". ") + "." : "Engir tveir hafa dregið hvorn annan sama ár."));
   const never = [];
   for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) if (!und[key(ps[i], ps[j])]) never.push(`${ps[i]} & ${ps[j]}`);
-  cards.push(card("Aldrei dregin saman", never.length ? never.join(", ") : "Allir hafa lent saman", never.length ? "Hvorugur hefur nokkurn tíma fengið hinn." : ""));
+  cards.push(card("Aldrei dregin saman", never.length ? never.join(", ") : "Allir hafa lent saman", never.length ? "Hvorugur hefur fengið hinn, svo vitað sé." : ""));
   $("hl").replaceChildren(...cards);
 
   // who-gave-whom grid
@@ -679,8 +687,9 @@ function renderStats() {
     for (const r of ps) {
       const ys = dir[g + "→" + r] || [];
       const td = el("td", g === r ? "self" : ys.length > 1 ? "c2" : ys.length ? "c1" : "");
-      ys.forEach(y => td.append(el("span", "", short(y))));
-      if (g !== r) { td.dataset.g = g; td.dataset.r = r; td.dataset.y = ys.join(" og "); }
+      const q = y => unsure.has(`${g}→${r}:${y}`);
+      ys.forEach(y => td.append(el("span", "", short(y) + (q(y) ? "?" : ""))));
+      if (g !== r) { td.dataset.g = g; td.dataset.r = r; td.dataset.y = ys.map(y => q(y) ? `${y} (óstaðfest)` : y).join(" og "); }
       tr.append(td);
     }
     tb.append(tr);
@@ -720,11 +729,12 @@ function showPerson(p) {
     if (y.current) row.append(el("div", "na", "Dregið. Leyndarmál þar til gjafirnar eru opnaðar."));
     else if (!y.pairs) row.append(el("div", "na", "Engin skráning."));
     else {
-      const m = new Map(y.pairs), to = m.get(p), from = (y.pairs.find(([, r]) => r === p) || [])[0];
-      if (!to && !from) row.append(el("div", "na", "Ekki með þetta ár."));
+      const gave = y.pairs.find(([g]) => g === p), got = y.pairs.find(([, r]) => r === p);
+      const to = gave && gave[1], from = got && got[0];
+      if (!to && !from) row.append(el("div", "na", y.partial ? "Ekki skráð." : "Ekki með þetta ár."));
       else {
-        const cell = (label, name) => { const d = el("div"), b = el("b"); b.append(name ? plink(name) : "–"); d.append(el("span", "", label), b); return d; };
-        row.append(cell("Gaf", to), cell("Fékk frá", from));
+        const cell = (label, name, unsure) => { const d = el("div"), b = el("b"); b.append(name ? plink(name) : y.partial ? "?" : "–"); if (unsure) b.append(" ?"); d.append(el("span", "", label), b); return d; };
+        row.append(cell("Gaf", to, gave && gave[2]), cell("Fékk frá", from, got && got[2]));
         if (to) gaveTo.push(to); if (from) gotFrom.push(from);
       }
     }
