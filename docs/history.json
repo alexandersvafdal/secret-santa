@@ -1,0 +1,117 @@
+{
+ "firstYear": 2021,
+ "step": 500,
+ "years": [
+  {
+   "year": 2021,
+   "budget": 2500,
+   "pairs": null,
+   "current": false
+  },
+  {
+   "year": 2022,
+   "budget": 3000,
+   "pairs": null,
+   "current": false
+  },
+  {
+   "year": 2023,
+   "budget": 3500,
+   "pairs": [
+    [
+     "Jóhann",
+     "Breki"
+    ],
+    [
+     "Breki",
+     "Sigurgeir"
+    ],
+    [
+     "Birgir",
+     "Sindri"
+    ],
+    [
+     "Sindri",
+     "Alex"
+    ],
+    [
+     "Alex",
+     "Jóhann"
+    ],
+    [
+     "Sigurgeir",
+     "Birgir"
+    ]
+   ],
+   "current": false
+  },
+  {
+   "year": 2024,
+   "budget": 4000,
+   "pairs": [
+    [
+     "Sindri",
+     "Alex"
+    ],
+    [
+     "Alex",
+     "Birgir"
+    ],
+    [
+     "Birgir",
+     "Breki"
+    ],
+    [
+     "Breki",
+     "Sindri"
+    ],
+    [
+     "Jóhann",
+     "Sigurgeir"
+    ],
+    [
+     "Sigurgeir",
+     "Jóhann"
+    ]
+   ],
+   "current": false
+  },
+  {
+   "year": 2025,
+   "budget": 4500,
+   "pairs": [
+    [
+     "Sindri",
+     "Birgir"
+    ],
+    [
+     "Birgir",
+     "Jóhann"
+    ],
+    [
+     "Jóhann",
+     "Alex"
+    ],
+    [
+     "Alex",
+     "Sindri"
+    ],
+    [
+     "Breki",
+     "Sigurgeir"
+    ],
+    [
+     "Sigurgeir",
+     "Breki"
+    ]
+   ],
+   "current": false
+  },
+  {
+   "year": 2026,
+   "budget": 5000,
+   "pairs": null,
+   "current": true
+  }
+ ]
+}
