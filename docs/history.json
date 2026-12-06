@@ -20,7 +20,10 @@
     ]
    ],
    "partial": true,
-   "current": false
+   "current": false,
+   "name": null,
+   "story": null,
+   "gifts": null
   },
   {
    "year": 2022,
@@ -54,7 +57,12 @@
     ]
    ],
    "partial": false,
-   "current": false
+   "current": false,
+   "name": "Saltárið mikla",
+   "story": "Sigurgeir gaf Breka 2 kg af salti.",
+   "gifts": {
+    "Sigurgeir": "2 kg af salti"
+   }
   },
   {
    "year": 2023,
@@ -86,7 +94,10 @@
     ]
    ],
    "partial": false,
-   "current": false
+   "current": false,
+   "name": null,
+   "story": null,
+   "gifts": null
   },
   {
    "year": 2024,
@@ -118,7 +129,10 @@
     ]
    ],
    "partial": false,
-   "current": false
+   "current": false,
+   "name": null,
+   "story": null,
+   "gifts": null
   },
   {
    "year": 2025,
@@ -150,14 +164,20 @@
     ]
    ],
    "partial": false,
-   "current": false
+   "current": false,
+   "name": null,
+   "story": null,
+   "gifts": null
   },
   {
    "year": 2026,
    "budget": 5000,
    "pairs": null,
    "partial": false,
-   "current": true
+   "current": true,
+   "name": null,
+   "story": null,
+   "gifts": null
   }
  ]
 }

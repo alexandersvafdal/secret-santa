@@ -135,6 +135,10 @@ section.band{padding-block:clamp(48px,7vw,88px)}
 @keyframes slipIn{from{opacity:0;transform:translateY(14px) rotate(0)}}
 .slip .to{color:var(--red);font-size:22px;line-height:1}
 .slip .n2{margin-left:auto;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;color:var(--red)}
+.detail h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.yn{font:700 15px Inter,sans-serif;letter-spacing:0;padding:6px 14px;border-radius:999px;background:var(--gold);color:#3a2700;white-space:nowrap}
+.slip{flex-wrap:wrap}
+.slip .gift{flex-basis:100%;margin-top:-4px;font-size:14px;font-weight:600;color:#5c5f6a}
 .slip .q{margin-left:-6px;font-family:"DM Serif Display",Georgia,serif;font-size:26px;color:var(--red)}
 .note.part{margin-top:22px;font-size:15px}
 .empty{color:var(--mute);font-style:italic;margin:0;font-size:18px}
@@ -192,6 +196,8 @@ section.band{padding-block:clamp(48px,7vw,88px)}
 .row{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .row div span{display:block;font-size:13px;color:var(--mute);font-weight:600}
 .row div b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px}
+.row div em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--goldt)}
+.row .rn{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
 .row .na{color:var(--mute);font-style:italic;font-size:16px;grid-column:1/-1}
 .row.cur{border:2px dashed rgba(229,168,35,.6);background:transparent}
 .row.cur .na{color:var(--goldt);font-style:normal;font-weight:600}
@@ -622,7 +628,9 @@ function showYear(year) {
   for (const b of $("yrs").children) b.setAttribute("aria-pressed", String(+b.dataset.y === year));
   for (const b of $("bars").children) b.classList.toggle("sel", +b.dataset.y === year);
   const d = $("detail"); d.innerHTML = "";
-  d.append(el("h3", "", String(y.year)), el("p", "meta", `Budget ${kr(y.budget)}`));
+  const h3 = el("h3", "", String(y.year));
+  if (y.name) h3.append(" ", el("span", "yn", y.name));
+  d.append(h3, el("p", "meta", `Budget ${kr(y.budget)}` + (y.story ? ` · ${y.story}` : "")));
   if (y.current) { const s = el("div", "secret"); s.innerHTML = LOCK; s.append(el("span", "", "Leyndarmál þar til gjafirnar eru opnaðar.")); d.append(s); return; }
   if (!y.pairs) { d.append(el("p", "empty", "Engin skráning til fyrir þetta ár.")); return; }
   const g = el("div", "slips");
@@ -630,6 +638,7 @@ function showYear(year) {
     const s = el("div", "slip"); s.style.setProperty("--r", `${((i * 37) % 7) - 3}deg`); s.style.setProperty("--i", i);
     s.append(plink(a), el("span", "to", "→"), plink(b, "n2"));
     if (unsure) { const q = el("span", "q", "?"); q.title = "Óstaðfest"; s.append(q); }
+    if (y.gifts && y.gifts[a]) s.append(el("span", "gift", "Gjöf: " + y.gifts[a]));
     g.append(s);
   });
   d.append(g);
@@ -734,8 +743,10 @@ function showPerson(p) {
       const to = gave && gave[1], from = got && got[0];
       if (!to && !from) row.append(el("div", "na", y.partial ? "Ekki skráð." : "Ekki með þetta ár."));
       else {
-        const cell = (label, name, unsure) => { const d = el("div"), b = el("b"); b.append(name ? plink(name) : y.partial ? "?" : "–"); if (unsure) b.append(" ?"); d.append(el("span", "", label), b); return d; };
-        row.append(cell("Gaf", to, gave && gave[2]), cell("Fékk frá", from, got && got[2]));
+        const cell = (label, name, unsure, gift) => { const d = el("div"), b = el("b"); b.append(name ? plink(name) : y.partial ? "?" : "–"); if (unsure) b.append(" ?"); d.append(el("span", "", label), b); if (gift) d.append(el("em", "", gift)); return d; };
+        const gifts = y.gifts || {};
+        row.append(cell("Gaf", to, gave && gave[2], gifts[p]), cell("Fékk frá", from, got && got[2], from && gifts[from]));
+        if (y.name) row.append(el("div", "rn", y.name));
         if (to) gaveTo.push(to); if (from) gotFrom.push(from);
       }
     }
