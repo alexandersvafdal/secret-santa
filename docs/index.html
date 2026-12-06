@@ -66,6 +66,17 @@ button:disabled{opacity:.7;cursor:wait}
 .mine{display:flex;align-items:center;justify-content:center;margin-top:22px;min-height:56px;border-radius:12px;background:var(--gold);color:#3a2700;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 6px 0 #a8790f}
 .mine:active{transform:translateY(4px);box-shadow:0 2px 0 #a8790f}
 
+/* countdown */
+.cd{margin-top:30px;max-width:460px}
+.cdl{margin:0 0 10px;font-weight:600;color:var(--pink)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tiles div{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 4px 8px;text-align:center}
+.tiles b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,46px);line-height:1;font-variant-numeric:tabular-nums}
+.tiles div:first-child b{color:var(--gold)}
+.tiles span{font-size:13px;font-weight:600;color:var(--pink)}
+.cd.done .tiles{display:none}
+.cd.done .cdl{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:40px;color:var(--gold)}
+
 /* sections */
 section.band{padding-block:clamp(48px,7vw,88px)}
 .band h2{font-size:clamp(40px,6vw,60px)}
@@ -199,6 +210,15 @@ body.shake{animation:shake .4s}
           <button id="hide" type="button">Fela</button>
         </div>
       </section>
+      <div class="cd" id="cd" aria-live="off">
+        <p class="cdl" id="cdl">Til aðfangadags kl. 18</p>
+        <div class="tiles" id="tiles">
+          <div><b id="cdD">–</b><span>dagar</span></div>
+          <div><b id="cdH">–</b><span>klst</span></div>
+          <div><b id="cdM">–</b><span>mín</span></div>
+          <div><b id="cdS">–</b><span>sek</span></div>
+        </div>
+      </div>
     </div>
     <div class="hatbox">
       <svg class="hat idle" id="hat" viewBox="-20 -40 340 290" aria-hidden="true">
@@ -340,6 +360,28 @@ async function celebrate() {
     }
     await wait(800); hatClass("");
   })();
+}
+
+/* ---------- countdown to aðfangadagur kl. 18 (Reykjavík = UTC all year) ---------- */
+{
+  const pad = n => String(n).padStart(2, "0");
+  function target(now) {
+    const y = now.getUTCFullYear();
+    const t = Date.UTC(y, 11, 24, 18);
+    return now.getTime() < Date.UTC(y, 11, 27) ? t : Date.UTC(y + 1, 11, 24, 18);
+  }
+  function tickCd() {
+    const now = new Date(), t = target(now), ms = t - now.getTime();
+    if (ms <= 0) { $("cd").classList.add("done"); $("cdl").textContent = "Gleðileg jól!"; return; }
+    $("cd").classList.remove("done");
+    const s = Math.floor(ms / 1000);
+    $("cdD").textContent = Math.floor(s / 86400);
+    $("cdH").textContent = pad(Math.floor(s / 3600) % 24);
+    $("cdM").textContent = pad(Math.floor(s / 60) % 60);
+    $("cdS").textContent = pad(s % 60);
+    $("tiles").setAttribute("aria-label", `${Math.floor(s / 86400)} dagar til aðfangadags`);
+  }
+  tickCd(); setInterval(tickCd, 1000);
 }
 
 /* ---------- data ---------- */
