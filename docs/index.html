@@ -22,60 +22,118 @@
 <meta name="theme-color" content="#b3121b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b3121b'/%3E%3Cpath d='M28 38 L32 82 Q50 90 68 82 L72 38Z' fill='%231b1b22'/%3E%3Cellipse cx='50' cy='37' rx='40' ry='9' fill='%230c0c10'/%3E%3Crect x='44' y='12' width='12' height='24' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--red:#b3121b;--gold:#e5a823;--snow:#fff;--bg:light-dark(#fff,#121318);--ink:light-dark(#16171c,#f1f1f3);--mute:light-dark(#5c5f6a,#a6a9b4);--line:light-dark(#e3e4e8,#2a2c34);--panel:light-dark(#f6f6f8,#1b1c22)}
+/* One night palette in both themes, matching the link preview:
+   red hero with snow, fireworks and the hat; deep night-red sections below with gold accents. */
+:root{color-scheme:dark;--red:#b3121b;--red2:#d01a24;--deep:#7d0b12;--night:#17070a;--night2:#220b0f;--line:#3a1a1f;--gold:#ffd23f;--gold2:#e5a823;--snow:#fff;--pink:#ffe3e5;--mute:#c9a9ad;--paper:#fffdf8;--ink:#16171c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}
-.wrap{max-width:960px;margin:0 auto}
-h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(38px,9vw,52px)}
-h2{font-size:30px;margin-bottom:6px}
-.top{background:var(--red);color:var(--snow);text-align:center}
-.top .wrap{max-width:440px}
-.top p{margin:8px 0;color:#ffe3e5}
-.hat{width:170px;height:auto;display:block;margin:0 auto 8px}
-form{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-input{font:600 20px Inter,monospace;letter-spacing:.08em;text-align:center;text-transform:uppercase;padding:12px;border-radius:8px;border:0;min-height:52px;color:#16171c;background:var(--snow)}
-button{font:600 17px Inter,sans-serif;min-height:48px;border-radius:8px;border:2px solid var(--snow);background:transparent;color:var(--snow);cursor:pointer}
-button.solid{background:var(--snow);color:var(--red)}
-button:disabled{opacity:.6;cursor:wait}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.msg{min-height:1.6em;margin-top:10px;font-weight:500}
-.card{background:var(--snow);color:#16171c;border-radius:12px;padding:32px 24px;border-top:10px solid var(--gold)}
-.card p{color:#5c5f6a}
-.big{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(48px,14vw,68px);line-height:1;color:var(--red);margin:12px 0}
-.card button{margin-top:18px;width:100%;border-color:#16171c;color:#16171c}
-.lead{color:var(--mute);margin:0 0 24px}
-.bars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(6px,1.5vw,14px);align-items:end;height:220px;border-bottom:2px solid var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--night);color:var(--snow);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1;margin:0;letter-spacing:-.01em}
+.in{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:12;background:color-mix(in srgb,var(--deep) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .in{display:flex;gap:4px;align-items:center;min-height:56px;flex-wrap:wrap}
+nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;margin-right:auto}
+nav b span{color:var(--gold)}
+nav a{color:var(--pink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px}
+nav a:hover,nav a.on{background:rgba(255,255,255,.12);color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 90% at 72% 40%,var(--red2) 0%,var(--red) 45%,var(--deep) 100%)}
+.hero>svg.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;min-height:min(86svh,680px);padding-block:40px}
+.hero h1{font-size:clamp(64px,9vw,112px);line-height:.92;text-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hero h1 span{color:var(--gold)}
+.lede{font-size:clamp(19px,2.2vw,24px);font-weight:500;color:var(--pink);margin:22px 0 0;line-height:1.35}
+.pill{display:inline-block;margin-top:22px;padding:10px 20px;border-radius:999px;background:#fff;color:var(--red);font-weight:700;font-size:19px;white-space:nowrap}
+.hatbox{position:relative;display:flex;justify-content:center}
+.hat{width:min(520px,100%);height:auto;overflow:visible;transform-origin:50% 88%}
+form{display:flex;gap:10px;margin-top:26px;max-width:460px;flex-wrap:wrap}
+input{flex:1 1 220px;font:700 21px Inter,monospace;letter-spacing:.1em;text-align:center;text-transform:uppercase;padding:12px;border-radius:12px;border:0;min-height:56px;color:var(--ink);background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+button{font:700 18px Inter,sans-serif;min-height:56px;padding:0 26px;border-radius:12px;border:0;background:var(--gold);color:#3a2700;cursor:pointer;box-shadow:0 6px 0 #a8790f;transition:transform .08s,box-shadow .08s}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #a8790f}
+button:disabled{opacity:.7;cursor:wait}
+.msg{min-height:1.6em;margin-top:14px;font-weight:600;color:#fff}
+.card{background:var(--paper);color:var(--ink);border-radius:16px;padding:30px 26px;max-width:460px;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:12px solid var(--gold);position:relative}
+.card p{color:#5c5f6a;margin:0}
+.big{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(56px,9vw,84px);line-height:1;color:var(--red);margin:10px 0 8px}
+.card button{margin-top:22px;width:100%;background:var(--ink);color:#fff;box-shadow:0 5px 0 #000}
+
+/* sections */
+section.band{padding-block:clamp(48px,7vw,88px)}
+.band h2{font-size:clamp(40px,6vw,60px)}
+.band h2 span{color:var(--gold)}
+.sub{color:var(--mute);font-size:18px;margin:10px 0 30px;max-width:46em}
+.alt{background:var(--night2);border-block:1px solid var(--line)}
+
+/* budget bars */
+.chart{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(6px,1.6vw,16px);align-items:end;height:260px;border-bottom:2px solid rgba(255,255,255,.5)}
 .bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.bar .v{font-weight:600;font-size:14px;white-space:nowrap;margin-bottom:4px}
-.bar .f{background:color-mix(in srgb,var(--red) 35%,var(--bg));border-radius:4px 4px 0 0}
-.bar.cur .f{background:var(--red)}
-.yrs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(6px,1.5vw,14px);margin-top:6px}
-.yr{font:600 15px Inter,sans-serif;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0}
-.yr[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.detail{margin-top:24px;padding:20px;border-radius:10px;background:var(--panel)}
-.detail h3{font:600 20px Inter,sans-serif;margin:0 0 4px}
-.detail .sub{color:var(--mute);margin:0 0 14px}
-.pairs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:8px}
-.pairs li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
-.pairs .to{color:var(--red);font-weight:700}
-.pairs b:last-child{margin-left:auto}
-.empty{color:var(--mute);font-style:italic;margin:0}
-.hat{overflow:visible;transform-origin:50% 90%}
+.bar .v{font-weight:700;font-size:16px;white-space:nowrap;margin-bottom:6px}
+.bar .f{border-radius:8px 8px 0 0;background:linear-gradient(#c3202b,#6d0a10);transform-origin:bottom;animation:grow .9s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i)*80ms)}
+.bar.cur .f{background:linear-gradient(var(--gold),var(--gold2));box-shadow:0 0 30px rgba(255,210,63,.45)}
+.bar.cur .v{color:var(--gold)}
+@keyframes grow{from{transform:scaleY(0)}}
+.yrs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(6px,1.6vw,16px);margin-top:10px}
+.yr{font:700 16px Inter,sans-serif;min-height:46px;padding:0;border-radius:10px;background:transparent;color:var(--pink);border:1px solid var(--line);box-shadow:none}
+.yr[aria-pressed=true]{background:#fff;color:var(--red);border-color:#fff}
+.detail{margin-top:28px}
+.detail h3{font-size:38px}
+.detail .meta{color:var(--mute);margin:6px 0 18px;font-weight:500}
+.slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.slip{background:var(--paper);color:var(--ink);border-radius:6px;padding:16px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 0 rgba(0,0,0,.25);transform:rotate(var(--r));font-weight:600;font-size:18px}
+.slip .to{color:var(--red);font-size:22px;line-height:1}
+.slip b:last-child{margin-left:auto;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;color:var(--red)}
+.empty{color:var(--mute);font-style:italic;margin:0;font-size:18px}
+.secret{display:flex;align-items:center;gap:16px;padding:22px;border-radius:12px;border:2px dashed rgba(255,210,63,.5);color:var(--gold);font-weight:600;font-size:18px}
+
+/* people */
+.people{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.who{font:700 17px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:999px;background:transparent;color:#fff;border:2px solid var(--line);box-shadow:none}
+.who[aria-pressed=true]{background:var(--gold);color:#3a2700;border-color:var(--gold)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:101px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:94px minmax(0,1fr);gap:16px;padding-left:0;padding:12px 0;position:relative}
+.tl li::after{content:"";position:absolute;left:95px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--night);border:3px solid var(--red2)}
+.tl li.cur::after{border-color:var(--gold);background:var(--gold)}
+.tl .y{font-family:"DM Serif Display",Georgia,serif;font-size:30px;line-height:1;padding-top:12px;text-align:right;padding-right:4px}
+.tl .y small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-top:4px;white-space:nowrap}
+.row{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row div span{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.row div b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px}
+.row .na{color:var(--mute);font-style:italic;font-size:16px;grid-column:1/-1}
+.row.cur{border:2px dashed rgba(255,210,63,.5);background:transparent}
+.row.cur .na{color:var(--gold);font-style:normal;font-weight:600}
+.panel{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.panel h3{font-size:26px;margin-bottom:12px}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:500}
+.stat:last-child{border-bottom:0}
+.stat b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:600}
+.tag.g{background:rgba(255,210,63,.16);color:var(--gold)}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+footer{padding:36px 0;color:var(--mute);font-size:14px;text-align:center}
+
+/* animation bits */
 #fly{transform-box:fill-box;transform-origin:center;opacity:0}
+.hat.idle{animation:bob 4s ease-in-out infinite}
 .hat.rattle{animation:rattle .32s ease-in-out infinite}
 .hat.nope{animation:nope .45s ease-in-out}
 .hat.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
 .hat.pop #fly{animation:fly 1s cubic-bezier(.15,.9,.3,1) forwards}
 .hat.pop #glowE{animation:glow 1.2s ease-out}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(-1.5deg)}}
 @keyframes rattle{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) translateY(-4px)}75%{transform:rotate(7deg) translateY(-2px)}}
-@keyframes nope{0%,100%{transform:none}20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
-@keyframes pop{0%{transform:scale(1,1)}25%{transform:scale(1.15,.82)}55%{transform:scale(.92,1.12)}100%{transform:none}}
-@keyframes fly{0%{opacity:1;transform:translateY(30px) rotate(0)}60%{opacity:1;transform:translateY(-140px) rotate(540deg) scale(1.6)}100%{opacity:0;transform:translateY(-170px) rotate(720deg) scale(3)}}
-@keyframes glow{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+@keyframes nope{0%,100%{transform:none}20%,60%{transform:translateX(-14px)}40%,80%{transform:translateX(14px)}}
+@keyframes pop{0%{transform:none}25%{transform:scale(1.15,.82)}55%{transform:scale(.92,1.12)}100%{transform:none}}
+@keyframes fly{0%{opacity:1;transform:translateY(30px) rotate(0)}60%{opacity:1;transform:translateY(-150px) rotate(540deg) scale(1.6)}100%{opacity:0;transform:translateY(-190px) rotate(720deg) scale(3)}}
+@keyframes glow{0%{opacity:.5}20%{opacity:1}100%{opacity:.5}}
 .card.reveal{animation:reveal .7s cubic-bezier(.2,1.4,.4,1)}
 @keyframes reveal{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
 .flash{position:fixed;inset:0;background:#fff;pointer-events:none;opacity:0;z-index:20}
@@ -84,59 +142,104 @@ button:disabled{opacity:.6;cursor:wait}
 body.shake{animation:shake .4s}
 @keyframes shake{0%,100%{transform:none}20%{transform:translate(-6px,4px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(3px,3px)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
-@media(prefers-reduced-motion:reduce){.hat,.hat #fly,.card.reveal,body.shake,.flash.on{animation:none!important}}
-@media(max-width:520px){.bar .v{font-size:12px}.bar .v small{display:none}.yr{font-size:13px}}
+.flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.6;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(var(--dx),110vh)}}
+.burst{transform-box:fill-box;transform-origin:center;animation:twinkle 3.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes twinkle{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.45;transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flake{display:none}#fly{opacity:0}}
+
+@media(max-width:860px){
+  .hero .in{grid-template-columns:minmax(0,1fr);text-align:center;min-height:0;padding-block:20px 44px}
+  .hatbox{order:-1}.hat{width:min(360px,86%)}
+  form,.card{margin-left:auto;margin-right:auto}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  nav a{font-size:14px;padding:8px 9px}nav b{font-size:18px;width:100%;padding-top:8px}nav .in{gap:2px;padding-bottom:6px}
+  form{flex-direction:column}input,button{flex:none;width:100%}input{font-size:20px;letter-spacing:.06em}
+  .bar .v{font-size:12px}.bar .v small{display:none}.chart{height:200px}
+  .yr{font-size:13px}
+  .tl::before{left:67px}.tl li{grid-template-columns:62px minmax(0,1fr);gap:12px}.tl li::after{left:61px}
+  .tl .y{font-size:22px}
+  .row{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
-<header class="band top">
-  <div class="wrap">
-    <svg class="hat" id="hat" viewBox="0 0 300 240" aria-hidden="true">
-      <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>
-      <ellipse id="glowE" cx="150" cy="60" rx="120" ry="70" fill="url(#glow)" opacity="0"/>
-      <path d="M78 82 L90 206 Q150 232 210 206 L222 82Z" fill="#1b1b22"/>
-      <path d="M78 82 L90 206 Q104 214 116 217 L108 82Z" fill="#2c2c36"/>
-      <path d="M80 96 L223 96 L220 124 Q150 136 82 124Z" fill="#7a0a10"/>
-      <ellipse cx="150" cy="80" rx="136" ry="24" fill="#0c0c10"/>
-      <ellipse cx="150" cy="77" rx="76" ry="13" fill="#050507"/>
-      <g id="slipsIn">
+<nav><div class="in">
+  <b>Secret Santa <span>2026</span></b>
+  <a href="#draga" data-nav="draga">Draga</a>
+  <a href="#sagan" data-nav="sagan">Sagan</a>
+  <a href="#folk" data-nav="folk">Hver og einn</a>
+</div></nav>
+
+<header class="hero" id="draga">
+  <svg class="bg" id="bg" aria-hidden="true"></svg>
+  <div class="in">
+    <div>
+      <section id="ask">
+        <h1>Secret<br>Santa <span id="yr">2026</span></h1>
+        <p class="lede">Dregið úr hattinum.<br>Sláðu inn lykilinn þinn.</p>
+        <span class="pill" id="pill">Budget 5.000 kr</span>
+        <form id="f">
+          <input id="key" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX-XXXX" aria-label="Lykill">
+          <button id="go" type="submit">Opna</button>
+        </form>
+        <div class="msg" id="msg" role="status"></div>
+      </section>
+      <section id="result" hidden>
+        <div class="card">
+          <p id="hi"></p>
+          <div class="big" id="who"></div>
+          <p id="budget"></p>
+          <button id="hide" type="button">Fela</button>
+        </div>
+      </section>
+    </div>
+    <div class="hatbox">
+      <svg class="hat idle" id="hat" viewBox="-20 -40 340 290" aria-hidden="true">
+        <defs><radialGradient id="glow"><stop offset="0" stop-color="#fff2b8" stop-opacity=".95"/><stop offset="1" stop-color="#fff2b8" stop-opacity="0"/></radialGradient></defs>
+        <ellipse id="glowE" cx="150" cy="70" rx="170" ry="130" fill="url(#glow)" opacity=".5"/>
+        <ellipse cx="150" cy="228" rx="120" ry="14" fill="#000" opacity=".25"/>
+        <path d="M78 82 L90 206 Q150 232 210 206 L222 82Z" fill="#1b1b22"/>
+        <path d="M78 82 L90 206 Q104 214 116 217 L108 82Z" fill="#2c2c36"/>
+        <path d="M80 96 L223 96 L220 124 Q150 136 82 124Z" fill="#7a0a10"/>
+        <ellipse cx="150" cy="80" rx="136" ry="24" fill="#0c0c10"/>
+        <ellipse cx="150" cy="77" rx="76" ry="13" fill="#050507"/>
         <rect x="112" y="22" width="18" height="60" rx="2" fill="#fff" transform="rotate(-12 121 80)"/>
         <rect x="141" y="12" width="18" height="70" rx="2" fill="#fff" transform="rotate(3 150 80)"/>
         <rect x="170" y="24" width="18" height="58" rx="2" fill="#fff" transform="rotate(14 179 80)"/>
-      </g>
-      <g id="fly"><rect x="138" y="34" width="24" height="44" rx="2" fill="#fff"/><path d="M142 46h16M142 54h12M142 62h14" stroke="#b3121b" stroke-width="2.5" stroke-linecap="round"/></g>
-      <path d="M14 80 A136 24 0 0 0 286 80 L226 80 A76 13 0 0 1 74 80Z" fill="#0c0c10"/>
-      <path d="M40 92 Q150 112 260 92" stroke="#2c2c36" stroke-width="2" fill="none"/>
-    </svg>
-    <section id="ask">
-      <h1 id="title">Secret Santa</h1>
-      <p>Sláðu inn lykilinn þinn til að sjá hvern þú fékkst.</p>
-      <form id="f">
-        <input id="key" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX-XXXX" aria-label="Lykill">
-        <button class="solid" id="go" type="submit">Opna</button>
-      </form>
-      <div class="msg" id="msg" role="status"></div>
-    </section>
-    <section id="result" hidden>
-      <div class="card">
-        <p id="hi"></p>
-        <div class="big" id="who"></div>
-        <p id="budget"></p>
-        <button id="hide" type="button">Fela</button>
-      </div>
-    </section>
+        <g id="fly"><rect x="136" y="30" width="28" height="44" rx="3" fill="#fff"/><text x="150" y="62" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="26" fill="#b3121b">?</text></g>
+        <path d="M14 80 A136 24 0 0 0 286 80 L226 80 A76 13 0 0 1 74 80Z" fill="#0c0c10"/>
+        <path d="M40 92 Q150 112 260 92" stroke="#2c2c36" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
   </div>
 </header>
 
-<main class="band">
-  <div class="wrap">
+<section class="band" id="sagan">
+  <div class="in">
     <h2>Sagan</h2>
-    <p class="lead" id="lead">Budget hefur hækkað um 500 kr á ári frá 2021.</p>
-    <div class="bars" id="bars"></div>
+    <p class="sub" id="lead">Budget hefur hækkað um 500 kr á ári frá 2021.</p>
+    <div class="chart" id="bars"></div>
     <div class="yrs" id="yrs" role="group" aria-label="Veldu ár"></div>
     <div class="detail" id="detail"></div>
   </div>
-</main>
+</section>
+
+<section class="band alt" id="folk">
+  <div class="in">
+    <h2>Hver og <span>einn</span></h2>
+    <p class="sub">Veldu manneskju og sjáðu hverjum hún hefur gefið og frá hverjum hún hefur fengið, ár fyrir ár.</p>
+    <div class="people" id="people" role="group" aria-label="Veldu manneskju"></div>
+    <div class="pgrid">
+      <ol class="tl" id="tl"></ol>
+      <aside id="side"></aside>
+    </div>
+  </div>
+</section>
+
+<footer>Engin pör frá 2021 og 2022 eru skráð. Pörin í ár eru dulkóðuð og sjást hvergi.</footer>
 
 <canvas id="fx"></canvas>
 <div class="flash" id="flash"></div>
@@ -145,8 +248,48 @@ body.shake{animation:shake .4s}
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const normalize = k => k.toUpperCase().replace(/[^A-Z0-9]/g, "");
+const num = n => Number(n).toLocaleString("de-DE");
+const kr = n => num(n) + " kr";
+const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").replace(/ö/g, "o").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let data = null, hist = null, person = null;
 
-// Fireworks
+/* ---------- hero decoration: snow, bursts, confetti (same recipe as the preview image) ---------- */
+{
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const C = ["#ffd23f", "#ffffff", "#ff8a8a", "#3ddc84", "#7fd4ff", "#e5a823"];
+  const bg = $("bg"), W = 1200, H = 680;
+  bg.setAttribute("viewBox", `0 0 ${W} ${H}`); bg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  let out = "";
+  for (let i = 0; i < 90; i++) out += `<circle cx="${rnd() * W}" cy="${rnd() * H}" r="${1 + rnd() * 2.5}" fill="#fff" opacity="${.15 + rnd() * .35}"/>`;
+  const burst = (x, y, R, n, col, d) => {
+    let g = `<g class="burst" style="--d:${d}s" stroke-linecap="round">`;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2 + rnd() * .1, r1 = R * (.25 + rnd() * .15), r2 = R * (.75 + rnd() * .3), c = i % 2 ? col : "#fff";
+      g += `<line x1="${x + Math.cos(a) * r1}" y1="${y + Math.sin(a) * r1}" x2="${x + Math.cos(a) * r2}" y2="${y + Math.sin(a) * r2}" stroke="${c}" stroke-width="${2 + rnd() * 2.5}"/>`;
+      g += `<circle cx="${x + Math.cos(a) * (r2 + 8)}" cy="${y + Math.sin(a) * (r2 + 8)}" r="${2.5 + rnd() * 2.5}" fill="${c}"/>`;
+    }
+    return g + `<circle cx="${x}" cy="${y}" r="${R * .12}" fill="#fff"/></g>`;
+  };
+  out += burst(1090, 110, 95, 26, "#ffd23f", 0) + burst(700, 80, 60, 20, "#7fd4ff", .8) + burst(1140, 500, 70, 22, "#3ddc84", 1.6) + burst(560, 600, 45, 16, "#ffd23f", 2.2) + burst(80, 620, 55, 18, "#7fd4ff", 1.1);
+  for (let i = 0; i < 46; i++) {
+    const x = 720 + rnd() * 340, y = 40 + rnd() * 300, c = C[i % C.length];
+    out += `<rect x="${x}" y="${y}" width="${8 + rnd() * 8}" height="${5 + rnd() * 4}" fill="${c}" transform="rotate(${rnd() * 360} ${x} ${y})"/>`;
+  }
+  bg.innerHTML = out;
+  if (!calm) {
+    const hero = $("draga");
+    for (let i = 0; i < 28; i++) {
+      const f = el("i", "flake"); const s = 3 + Math.random() * 5;
+      f.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;--dx:${(Math.random() - .5) * 120}px;animation-duration:${8 + Math.random() * 10}s;animation-delay:${-Math.random() * 18}s`;
+      hero.append(f);
+    }
+  }
+}
+
+/* ---------- fireworks ---------- */
 const cv = $("fx"), cx = cv.getContext("2d");
 const COLORS = ["#ffd23f", "#ff4d4d", "#ffffff", "#3ddc84", "#e5a823", "#7fd4ff"];
 let parts = [], running = false;
@@ -158,7 +301,7 @@ function burst(x, y, n = 90, power = 7) {
     const a = Math.random() * Math.PI * 2, s = power * (0.35 + Math.random() * 0.75);
     parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, decay: 0.008 + Math.random() * 0.012, c: i % 2 ? c1 : c2, r: 1.6 + Math.random() * 2.2, spark: Math.random() < .3});
   }
-  for (let i = 0; i < 26; i++) { // confetti
+  for (let i = 0; i < 26; i++) {
     const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, s = power * (0.6 + Math.random() * 0.6);
     parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, decay: 0.006, c: COLORS[i % COLORS.length], r: 4, conf: true, rot: Math.random() * 6, vr: (Math.random() - .5) * .4});
   }
@@ -166,88 +309,138 @@ function burst(x, y, n = 90, power = 7) {
 }
 function tick() {
   cx.clearRect(0, 0, innerWidth, innerHeight);
-  cx.globalCompositeOperation = "lighter";
   for (const p of parts) {
     p.vx *= p.conf ? 0.985 : 0.97; p.vy = p.vy * (p.conf ? 0.985 : 0.97) + (p.conf ? 0.09 : 0.06);
     p.x += p.vx; p.y += p.vy; p.life -= p.decay;
-    cx.globalAlpha = Math.max(p.life, 0);
-    cx.fillStyle = p.c;
-    if (p.conf) {
-      cx.globalCompositeOperation = "source-over";
-      p.rot += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r * Math.abs(Math.cos(p.rot * 2)) + 1); cx.restore();
-      cx.globalCompositeOperation = "lighter";
-    } else {
-      const r = p.spark && Math.random() < .5 ? p.r * 2 : p.r;
-      cx.beginPath(); cx.arc(p.x, p.y, r, 0, 7); cx.fill();
-    }
+    cx.globalAlpha = Math.max(p.life, 0); cx.fillStyle = p.c;
+    if (p.conf) { p.rot += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r * Math.abs(Math.cos(p.rot * 2)) + 1); cx.restore(); }
+    else { cx.globalCompositeOperation = "lighter"; cx.beginPath(); cx.arc(p.x, p.y, p.spark && Math.random() < .5 ? p.r * 2 : p.r, 0, 7); cx.fill(); cx.globalCompositeOperation = "source-over"; }
   }
-  cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
+  cx.globalAlpha = 1;
   parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 20);
   if (parts.length) requestAnimationFrame(tick); else { running = false; cx.clearRect(0, 0, innerWidth, innerHeight); }
 }
-function boom() {
-  $("flash").classList.remove("on"); void $("flash").offsetWidth; $("flash").classList.add("on");
-  document.body.classList.remove("shake"); void document.body.offsetWidth; document.body.classList.add("shake");
-}
-function hatClass(c) { const h = $("hat"); h.classList.remove("rattle", "nope", "pop"); void h.getBoundingClientRect(); if (c) h.classList.add(c); }
+function restart(node, c) { node.classList.remove(c); void node.getBoundingClientRect(); node.classList.add(c); }
+function hatClass(c) { const h = $("hat"); h.classList.remove("idle", "rattle", "nope", "pop"); void h.getBoundingClientRect(); h.classList.add(c || "idle"); }
 async function celebrate() {
   if (calm) return;
-  const r = $("hat").getBoundingClientRect(), hx = r.left + r.width / 2, hy = r.top + r.height * 0.25;
+  const r = $("hat").getBoundingClientRect(), hx = r.left + r.width / 2, hy = r.top + r.height * 0.3;
   hatClass("pop");
   await wait(450);
-  boom(); burst(hx, hy, 140, 9);
+  restart($("flash"), "on"); restart(document.body, "shake");
+  burst(hx, hy, 140, 9);
   (async () => {
     for (let i = 0; i < 6; i++) {
       await wait(260 + Math.random() * 220);
       burst(innerWidth * (0.12 + Math.random() * 0.76), innerHeight * (0.1 + Math.random() * 0.45), 80 + Math.random() * 60, 6 + Math.random() * 3);
     }
+    await wait(800); hatClass("");
   })();
 }
-const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-const normalize = k => k.toUpperCase().replace(/[^A-Z0-9]/g, "");
-const kr = n => Number(n).toLocaleString("de-DE") + " kr";
-let data = null, hist = null;
 
-fetch("santa.json", {cache: "no-store"}).then(r => r.json()).then(d => {
-  data = d; $("title").textContent = "Secret Santa " + d.year;
-}).catch(() => { $("msg").textContent = "Gat ekki sótt gögnin. Reyndu aftur."; });
+/* ---------- data ---------- */
+fetch("santa.json", {cache: "no-store"}).then(r => r.json()).then(d => { data = d; $("yr").textContent = d.year; })
+  .catch(() => { $("msg").textContent = "Gat ekki sótt gögnin. Reyndu aftur."; });
+fetch("history.json", {cache: "no-store"}).then(r => r.json()).then(h => { hist = h; renderHistory(); renderPeople(); route(); })
+  .catch(() => { $("detail").textContent = "Gat ekki sótt söguna."; });
 
-fetch("history.json", {cache: "no-store"}).then(r => r.json()).then(h => {
-  hist = h; renderHistory();
-}).catch(() => { $("detail").textContent = "Gat ekki sótt söguna."; });
-
+/* ---------- history by year ---------- */
 function renderHistory() {
-  const ys = hist.years, max = Math.max(...ys.map(y => y.budget));
-  const first = ys[0], last = ys[ys.length - 1];
-  for (const el of [$("bars"), $("yrs")]) el.style.setProperty("--n", ys.length);
+  const ys = hist.years, max = Math.max(...ys.map(y => y.budget)), first = ys[0], last = ys[ys.length - 1];
+  for (const e of [$("bars"), $("yrs")]) e.style.setProperty("--n", ys.length);
+  $("pill").textContent = "Budget " + kr(last.budget);
   $("lead").textContent = `Byrjuðum á ${kr(first.budget)} árið ${first.year} og bætum ${kr(hist.step)} við á hverju ári. Í ár er það ${kr(last.budget)}.`;
-  $("bars").innerHTML = ys.map(y => `<div class="bar${y.current ? " cur" : ""}"><div class="v">${Number(y.budget).toLocaleString("de-DE")}<small> kr</small></div><div class="f" style="height:${(y.budget / max) * 82}%"></div></div>`).join("");
+  $("bars").innerHTML = ys.map((y, i) => `<div class="bar${y.current ? " cur" : ""}" style="--i:${i}"><div class="v">${num(y.budget)}<small> kr</small></div><div class="f" style="height:${(y.budget / max) * 80}%"></div></div>`).join("");
   $("yrs").innerHTML = ys.map(y => `<button class="yr" type="button" data-y="${y.year}" aria-pressed="false">${y.year}</button>`).join("");
   const lastWithPairs = [...ys].reverse().find(y => y.pairs);
-  show((lastWithPairs || last).year);
+  showYear((lastWithPairs || last).year);
 }
-function show(year) {
+function showYear(year) {
   const y = hist.years.find(v => v.year === year);
   for (const b of $("yrs").children) b.setAttribute("aria-pressed", String(+b.dataset.y === year));
   const d = $("detail"); d.innerHTML = "";
-  const h = document.createElement("h3"); h.textContent = `${y.year}`;
-  const sub = document.createElement("p"); sub.className = "sub"; sub.textContent = `Budget ${kr(y.budget)}`;
-  d.append(h, sub);
-  if (y.current) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "Leyndarmál þar til gjafirnar eru opnaðar."; d.append(p); return; }
-  if (!y.pairs) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "Engin skráning til fyrir þetta ár."; d.append(p); return; }
-  const ul = document.createElement("ul"); ul.className = "pairs";
-  for (const [g, r] of y.pairs) {
-    const li = document.createElement("li");
-    const a = document.createElement("b"); a.textContent = g;
-    const t = document.createElement("span"); t.className = "to"; t.textContent = "gaf"; t.setAttribute("aria-label", "gaf");
-    const c = document.createElement("b"); c.textContent = r;
-    li.append(a, t, c); ul.append(li);
-  }
-  d.append(ul);
+  d.append(el("h3", "", String(y.year)), el("p", "meta", `Budget ${kr(y.budget)}`));
+  if (y.current) { d.append(el("div", "secret", "Leyndarmál þar til gjafirnar eru opnaðar.")); return; }
+  if (!y.pairs) { d.append(el("p", "empty", "Engin skráning til fyrir þetta ár.")); return; }
+  const g = el("div", "slips");
+  y.pairs.forEach(([a, b], i) => {
+    const s = el("div", "slip"); s.style.setProperty("--r", `${((i * 37) % 7) - 3}deg`);
+    s.append(el("b", "", a), el("span", "to", "→"), el("b", "", b)); g.append(s);
+  });
+  d.append(g);
 }
-$("yrs").addEventListener("click", e => { const b = e.target.closest(".yr"); if (b) show(+b.dataset.y); });
+$("yrs").addEventListener("click", e => { const b = e.target.closest(".yr"); if (b) showYear(+b.dataset.y); });
 
-// Key field: uppercase and a hyphen after every 4 characters, keeping the caret in place.
+/* ---------- per person ---------- */
+function allPeople() {
+  const s = new Set();
+  for (const y of hist.years) for (const [a, b] of y.pairs || []) { s.add(a); s.add(b); }
+  return [...s].sort((a, b) => a.localeCompare(b, "is"));
+}
+function renderPeople() {
+  $("people").innerHTML = allPeople().map(p => `<button class="who" type="button" data-p="${slug(p)}" aria-pressed="false"></button>`).join("");
+  allPeople().forEach((p, i) => { $("people").children[i].textContent = p; });
+}
+function showPerson(p) {
+  person = p;
+  for (const b of $("people").children) b.setAttribute("aria-pressed", String(b.dataset.p === slug(p)));
+  const tl = $("tl"); tl.innerHTML = "";
+  const gaveTo = [], gotFrom = [];
+  for (const y of [...hist.years].reverse()) {
+    const li = el("li", y.current ? "cur" : "");
+    const yy = el("div", "y", String(y.year)); yy.append(el("small", "", kr(y.budget)));
+    const row = el("div", "row" + (y.current ? " cur" : ""));
+    if (y.current) row.append(el("div", "na", "Dregið. Leyndarmál þar til gjafirnar eru opnaðar."));
+    else if (!y.pairs) row.append(el("div", "na", "Engin skráning."));
+    else {
+      const m = new Map(y.pairs), to = m.get(p), from = (y.pairs.find(([, r]) => r === p) || [])[0];
+      if (!to && !from) row.append(el("div", "na", "Ekki með þetta ár."));
+      else {
+        const a = el("div"); a.append(el("span", "", "Gaf"), el("b", "", to || "–"));
+        const b = el("div"); b.append(el("span", "", "Fékk frá"), el("b", "", from || "–"));
+        row.append(a, b);
+        if (to) gaveTo.push(to); if (from) gotFrom.push(from);
+      }
+    }
+    li.append(yy, row); tl.append(li);
+  }
+  const side = $("side"); side.innerHTML = "";
+  const others = allPeople().filter(x => x !== p);
+  const recorded = hist.years.filter(y => y.pairs && y.pairs.some(([a]) => a === p)).length;
+  const s = el("div", "panel"); s.append(el("h3", "", p));
+  const stat = (k, v) => { const r = el("div", "stat"); r.append(el("span", "", k), el("b", "", v)); return r; };
+  const spent = hist.years.filter(y => y.pairs && y.pairs.some(([a]) => a === p)).reduce((t, y) => t + y.budget, 0);
+  s.append(stat("Skráð ár", String(recorded)), stat("Budget samtals (skráð ár)", kr(spent)), stat("Ólíkir sem hafa fengið gjöf", String(new Set(gaveTo).size)));
+  side.append(s);
+  const left = others.filter(o => !gaveTo.includes(o));
+  const t1 = el("div", "panel"); t1.append(el("h3", "", "Hefur ekki gefið enn"));
+  const g1 = el("div", "tags"); (left.length ? left : ["Öllum!"]).forEach(n => g1.append(el("span", "tag g", n))); t1.append(g1);
+  t1.append(el("p", "note", "Miðað við skráð ár. Síðasta ár er alltaf útilokað í drættinum."));
+  side.append(t1);
+  const fromCount = {}; gotFrom.forEach(n => fromCount[n] = (fromCount[n] || 0) + 1);
+  const t2 = el("div", "panel"); t2.append(el("h3", "", "Hefur fengið frá"));
+  const g2 = el("div", "tags"); const fe = Object.entries(fromCount);
+  (fe.length ? fe : [["Engum skráð", 0]]).forEach(([n, c]) => g2.append(el("span", "tag", c > 1 ? `${n} ×${c}` : n))); t2.append(g2);
+  side.append(t2);
+}
+$("people").addEventListener("click", e => {
+  const b = e.target.closest(".who"); if (!b) return;
+  history.replaceState(null, "", "#" + b.dataset.p); showPerson(b.textContent); markNav("folk");
+});
+
+/* ---------- routing: #draga, #sagan, #folk, or #<person> ---------- */
+function markNav(id) { for (const a of document.querySelectorAll("nav a")) a.classList.toggle("on", a.dataset.nav === id); }
+function route() {
+  const h = location.hash.slice(1);
+  const ps = allPeople(), match = ps.find(p => slug(p) === h);
+  showPerson(match || person || ps[0]);
+  if (match) { markNav("folk"); $("folk").scrollIntoView(); }
+}
+addEventListener("hashchange", route);
+const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) markNav(e.target.id); }, {rootMargin: "-45% 0px -50% 0px"});
+for (const id of ["draga", "sagan", "folk"]) io.observe($(id));
+
+/* ---------- key entry ---------- */
 const keyEl = $("key");
 const fmt = s => normalize(s).slice(0, 12).replace(/(.{4})(?=.)/g, "$1-");
 keyEl.addEventListener("keydown", e => {
@@ -257,49 +450,42 @@ keyEl.addEventListener("keydown", e => {
 keyEl.addEventListener("input", () => {
   const p = keyEl.selectionStart ?? keyEl.value.length;
   const before = normalize(keyEl.value.slice(0, p)).length;
-  const out = fmt(keyEl.value);
-  keyEl.value = out;
+  const out = fmt(keyEl.value); keyEl.value = out;
   let i = 0, n = 0;
   while (i < out.length && n < before) { if (out[i] !== "-") n++; i++; }
   if (out[i] === "-" && n === before && before % 4 === 0 && before > 0) i++;
   keyEl.setSelectionRange(i, i);
 });
-
 async function tryKey(key) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(normalize(key)), "PBKDF2", false, ["deriveKey"]);
   const k = await crypto.subtle.deriveKey({name: "PBKDF2", salt: unb64(data.salt), iterations: data.iterations, hash: "SHA-256"},
     base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
   for (const e of data.entries) {
-    try {
-      const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: unb64(e.iv)}, k, unb64(e.ct));
-      return JSON.parse(new TextDecoder().decode(pt));
-    } catch (_) { /* not this one */ }
+    try { const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: unb64(e.iv)}, k, unb64(e.ct)); return JSON.parse(new TextDecoder().decode(pt)); }
+    catch (_) { /* not this one */ }
   }
   return null;
 }
-
 $("f").addEventListener("submit", async ev => {
   ev.preventDefault();
   if (!data) return;
-  if (normalize($("key").value).length < 12) { $("msg").textContent = "Lykillinn er 12 stafir."; return; }
+  if (normalize(keyEl.value).length < 12) { $("msg").textContent = "Lykillinn er 12 stafir."; return; }
   $("go").disabled = true; $("msg").textContent = "Hristi hattinn…";
   if (!calm) hatClass("rattle");
-  const [r] = await Promise.all([tryKey($("key").value).catch(() => null), wait(calm ? 0 : 1100)]);
+  const [r] = await Promise.all([tryKey(keyEl.value).catch(() => null), wait(calm ? 0 : 1100)]);
   $("go").disabled = false;
-  if (!r) { hatClass(calm ? "" : "nope"); $("msg").textContent = "Rangur lykill."; return; }
+  if (!r) { hatClass(calm ? "" : "nope"); setTimeout(() => hatClass(""), 500); $("msg").textContent = "Rangur lykill."; return; }
   $("msg").textContent = "";
   await celebrate();
-  $("result").querySelector(".card").classList.remove("reveal");
-  void $("result").offsetWidth;
-  $("result").querySelector(".card").classList.add("reveal");
   const cur = hist && hist.years.find(y => y.year === r.year);
   $("hi").textContent = `Hæ ${r.giver}, þú kaupir gjöf handa`;
   $("who").textContent = r.receiver;
   $("budget").textContent = `Budget ${kr(cur ? cur.budget : r.budget)}`;
   $("ask").hidden = true; $("result").hidden = false;
+  restart($("result").querySelector(".card"), "reveal");
 });
 $("hide").addEventListener("click", () => {
-  $("who").textContent = ""; $("key").value = "";
+  $("who").textContent = ""; keyEl.value = "";
   $("result").hidden = true; $("ask").hidden = false;
 });
 }
