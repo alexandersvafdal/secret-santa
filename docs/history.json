@@ -17,13 +17,29 @@
     [
      "Breki",
      "Jóhann"
+    ],
+    [
+     "Sigurgeir",
+     "Alex"
+    ],
+    [
+     "Birgir",
+     "Sigurgeir",
+     true
+    ],
+    [
+     "Jóhann",
+     "Birgir",
+     true
     ]
    ],
-   "partial": true,
+   "partial": false,
    "current": false,
    "name": null,
    "story": null,
-   "gifts": null
+   "gifts": {
+    "Sigurgeir": "Þrír bangsar: lítill hringlóttur, Kirby og löggubangsi"
+   }
   },
   {
    "year": 2022,
