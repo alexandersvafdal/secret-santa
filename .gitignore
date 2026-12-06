@@ -1,0 +1,7 @@
+# Only docs/ is published. Keep the draw script (past years' pairs) and keys private.
+*
+!.gitignore
+!docs/
+!docs/index.html
+!docs/santa.json
+!README.md
