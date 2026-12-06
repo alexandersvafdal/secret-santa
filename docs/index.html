@@ -105,6 +105,30 @@ section.band{padding-block:clamp(48px,7vw,88px)}
 .empty{color:var(--mute);font-style:italic;margin:0;font-size:18px}
 .secret{display:flex;align-items:center;gap:16px;padding:22px;border-radius:12px;border:2px dashed rgba(255,210,63,.5);color:var(--gold);font-weight:600;font-size:18px}
 
+/* stats */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin-bottom:28px}
+.kpi{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,42px);line-height:1;white-space:nowrap}
+.kpi:first-child b{color:var(--gold)}
+.kpi span{display:block;margin-top:6px;color:var(--mute);font-weight:600;font-size:14px}
+.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:40px}
+.hcard{background:var(--paper);color:var(--ink);border-radius:10px;padding:18px 20px;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.hcard h4{margin:0 0 4px;font:700 13px Inter,sans-serif;color:var(--red);text-transform:none}
+.hcard .t{font-family:"DM Serif Display",Georgia,serif;font-size:26px;line-height:1.15}
+.hcard p{margin:6px 0 0;color:#5c5f6a;font-size:15px}
+@media(min-width:1000px){.hl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.hl{grid-template-columns:minmax(0,1fr)}}
+.mxh{font-size:30px;margin-bottom:4px}
+.mxn{margin:0 0 14px}
+.mx{border-collapse:separate;border-spacing:4px;min-width:520px;width:100%}
+.mx th{font-weight:700;font-size:14px;color:var(--pink);padding:6px;white-space:nowrap}
+.mx thead th{text-align:center}
+.mx tbody th{text-align:right;padding-right:10px}
+.mx td{height:46px;text-align:center;border-radius:8px;background:rgba(255,255,255,.04);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.2}
+.mx td.c1{background:rgba(208,26,36,.55)}
+.mx td.c2{background:var(--gold);color:#3a2700}
+.mx td.self{background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(255,255,255,.06) 6px 8px)}
+
 /* people */
 .people{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
 .who{font:700 17px Inter,sans-serif;min-height:48px;padding:0 20px;border-radius:999px;background:transparent;color:#fff;border:2px solid var(--line);box-shadow:none}
@@ -184,6 +208,7 @@ body.shake{animation:shake .4s}
   <b>Secret Santa <span>2026</span></b>
   <a href="#draga" data-nav="draga">Draga</a>
   <a href="#sagan" data-nav="sagan">Sagan</a>
+  <a href="#stats" data-nav="stats">Tölfræði</a>
   <a href="#folk" data-nav="folk">Hver og einn</a>
 </div></nav>
 
@@ -251,7 +276,19 @@ body.shake{animation:shake .4s}
   </div>
 </section>
 
-<section class="band alt" id="folk">
+<section class="band alt" id="stats">
+  <div class="in">
+    <h2>Tölfræði</h2>
+    <p class="sub" id="statsLead">Allt reiknað út frá skráðum árum.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="hl" id="hl"></div>
+    <h3 class="mxh">Hver hefur gefið hverjum</h3>
+    <p class="note mxn">Lína er sá sem gaf, dálkur sá sem fékk. Tölurnar eru árin.</p>
+    <div class="scroll"><table class="mx" id="mx"></table></div>
+  </div>
+</section>
+
+<section class="band" id="folk">
   <div class="in">
     <h2>Hver og <span>einn</span></h2>
     <p class="sub">Veldu manneskju og sjáðu hverjum hún hefur gefið og frá hverjum hún hefur fengið, ár fyrir ár.</p>
@@ -387,7 +424,7 @@ async function celebrate() {
 /* ---------- data ---------- */
 fetch("santa.json", {cache: "no-store"}).then(r => r.json()).then(d => { data = d; $("yr").textContent = d.year; })
   .catch(() => { $("msg").textContent = "Gat ekki sótt gögnin. Reyndu aftur."; });
-fetch("history.json", {cache: "no-store"}).then(r => r.json()).then(h => { hist = h; renderHistory(); renderPeople(); route(); })
+fetch("history.json", {cache: "no-store"}).then(r => r.json()).then(h => { hist = h; renderHistory(); renderStats(); renderPeople(); route(); })
   .catch(() => { $("detail").textContent = "Gat ekki sótt söguna."; });
 
 /* ---------- history by year ---------- */
@@ -416,6 +453,59 @@ function showYear(year) {
   d.append(g);
 }
 $("yrs").addEventListener("click", e => { const b = e.target.closest(".yr"); if (b) showYear(+b.dataset.y); });
+
+/* ---------- group stats ---------- */
+function renderStats() {
+  const ps = allPeople(), rec = hist.years.filter(y => y.pairs), cur = hist.years.find(y => y.current);
+  const key = (a, b) => [a, b].sort((x, y) => x.localeCompare(y, "is")).join("|");
+  const dir = {}, und = {}, swaps = [];
+  for (const y of rec) {
+    const m = new Map(y.pairs);
+    for (const [g, r] of y.pairs) {
+      (dir[g + "→" + r] ||= []).push(y.year);
+      (und[key(g, r)] ||= new Set()).add(y.year);
+      if (m.get(r) === g && g.localeCompare(r, "is") < 0) swaps.push([g, r, y.year]);
+    }
+  }
+  const gifts = rec.reduce((t, y) => t + y.pairs.length, 0);
+  const allYears = hist.years.reduce((t, y) => t + y.budget, 0) * ps.length;
+  $("statsLead").textContent = `Reiknað út frá ${rec.length} skráðum árum (${rec.map(y => y.year).join(", ")}).`;
+  const kpi = (v, l) => { const d = el("div", "kpi"); d.append(el("b", "", v), el("span", "", l)); return d; };
+  $("kpis").replaceChildren(
+    kpi(cur ? kr(cur.budget * ps.length) : "–", `Fer í gjafir í ár (${ps.length} × ${cur ? kr(cur.budget) : ""})`),
+    kpi(String(gifts), "Gjafir skráðar"),
+    kpi("≈ " + kr(allYears), `Samtals frá ${hist.firstYear}, ef ${ps.length} hafa verið með öll árin`),
+    kpi(String(hist.years.length), `Ár af Secret Santa (frá ${hist.firstYear})`)
+  );
+  const card = (h, t, p) => { const c = el("div", "hcard"); c.append(el("h4", "", h), el("div", "t", t)); if (p) c.append(el("p", "", p)); return c; };
+  const cards = [];
+  const undE = Object.entries(und), maxU = Math.max(...undE.map(([, s]) => s.size));
+  const top = undE.filter(([, s]) => s.size === maxU);
+  cards.push(card("Oftast dregin saman", top.map(([k]) => k.replace("|", " & ")).join(", "), `${maxU} sinnum á ${rec.length} árum, í aðra hvora áttina.`));
+  const rep = Object.entries(dir).filter(([, ys]) => ys.length > 1);
+  cards.push(card("Sami aftur", rep.length ? rep.map(([k]) => k.replace("→", " → ")).join(", ") : "Enginn", rep.length ? rep.map(([k, ys]) => `${k.split("→")[0]}: ${ys.join(" og ")}`).join(". ") + "." : "Enginn hefur dregið sama nafn tvisvar."));
+  cards.push(card("Skiptust á", swaps.length ? swaps.map(([a, b]) => `${a} & ${b}`).join(", ") : "Engin", swaps.length ? swaps.map(([a, b, y]) => `${a} & ${b} árið ${y}`).join(". ") + "." : "Engir tveir hafa dregið hvorn annan sama ár."));
+  const never = [];
+  for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) if (!und[key(ps[i], ps[j])]) never.push(`${ps[i]} & ${ps[j]}`);
+  cards.push(card("Aldrei dregin saman", never.length ? never.join(", ") : "Allir hafa lent saman", never.length ? "Hvorugur hefur nokkurn tíma fengið hinn." : ""));
+  $("hl").replaceChildren(...cards);
+  const short = y => "’" + String(y).slice(2);
+  const head = el("tr"); head.append(el("th", "", ""));
+  ps.forEach(p => head.append(el("th", "", p)));
+  const thead = el("thead"); thead.append(head);
+  const tb = el("tbody");
+  for (const g of ps) {
+    const tr = el("tr"); tr.append(el("th", "", g));
+    for (const r of ps) {
+      const ys = dir[g + "→" + r] || [];
+      const td = el("td", g === r ? "self" : ys.length > 1 ? "c2" : ys.length ? "c1" : "", ys.map(short).join(" "));
+      if (g !== r) td.title = ys.length ? `${g} → ${r}: ${ys.join(", ")}` : `${g} hefur aldrei gefið ${r}`;
+      tr.append(td);
+    }
+    tb.append(tr);
+  }
+  $("mx").replaceChildren(thead, tb);
+}
 
 /* ---------- per person ---------- */
 function allPeople() {
@@ -484,7 +574,7 @@ function route() {
 }
 addEventListener("hashchange", route);
 const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) markNav(e.target.id); }, {rootMargin: "-45% 0px -50% 0px"});
-for (const id of ["draga", "sagan", "folk"]) io.observe($(id));
+for (const id of ["draga", "sagan", "stats", "folk"]) io.observe($(id));
 
 /* ---------- key entry ---------- */
 const keyEl = $("key");
