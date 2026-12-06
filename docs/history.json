@@ -42,9 +42,18 @@
     [
      "Breki",
      "Birgir"
+    ],
+    [
+     "Alex",
+     "Jóhann"
+    ],
+    [
+     "Birgir",
+     "Alex",
+     true
     ]
    ],
-   "partial": true,
+   "partial": false,
    "current": false
   },
   {

@@ -633,7 +633,8 @@ function showYear(year) {
     g.append(s);
   });
   d.append(g);
-  if (y.partial) d.append(el("p", "note part", "Aðeins hluti ársins er skráður, eftir minni." + (y.pairs.some(p => p[2]) ? " Spurningarmerki þýðir óstaðfest." : "")));
+  const notes = [y.partial ? "Aðeins hluti ársins er skráður, eftir minni." : "", y.pairs.some(p => p[2]) ? "Spurningarmerki þýðir óstaðfest." : ""].filter(Boolean);
+  if (notes.length) d.append(el("p", "note part", notes.join(" ")));
 }
 $("yrs").addEventListener("click", e => { const b = e.target.closest(".yr"); if (b) showYear(+b.dataset.y); });
 $("bars").addEventListener("click", e => { const b = e.target.closest(".bar"); if (b) showYear(+b.dataset.y); });
