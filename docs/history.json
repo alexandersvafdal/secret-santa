@@ -167,7 +167,9 @@
    "current": false,
    "name": null,
    "story": null,
-   "gifts": null
+   "gifts": {
+    "Jóhann": "Vöfflujárn"
+   }
   },
   {
    "year": 2026,
