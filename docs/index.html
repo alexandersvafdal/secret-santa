@@ -28,6 +28,7 @@
    red hero with snow, fireworks and the hat; deep night-red sections below with gold accents. */
 :root{color-scheme:dark;--red:#b3121b;--red2:#d01a24;--deep:#7d0b12;--night:#17070a;--night2:#220b0f;--line:#3a1a1f;--gold:#ffd23f;--gold2:#e5a823;--snow:#fff;--pink:#ffe3e5;--mute:#c9a9ad;--paper:#fffdf8;--ink:#16171c}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--night);color:var(--snow);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1;margin:0;letter-spacing:-.01em}
@@ -61,7 +62,9 @@ button:disabled{opacity:.7;cursor:wait}
 .card{background:var(--paper);color:var(--ink);border-radius:16px;padding:30px 26px;max-width:460px;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:12px solid var(--gold);position:relative}
 .card p{color:#5c5f6a;margin:0}
 .big{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(56px,9vw,84px);line-height:1;color:var(--red);margin:10px 0 8px}
-.card button{margin-top:22px;width:100%;background:var(--ink);color:#fff;box-shadow:0 5px 0 #000}
+.card button{margin-top:12px;width:100%;background:var(--ink);color:#fff;box-shadow:0 5px 0 #000}
+.mine{display:flex;align-items:center;justify-content:center;margin-top:22px;min-height:56px;border-radius:12px;background:var(--gold);color:#3a2700;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 6px 0 #a8790f}
+.mine:active{transform:translateY(4px);box-shadow:0 2px 0 #a8790f}
 
 /* sections */
 section.band{padding-block:clamp(48px,7vw,88px)}
@@ -192,6 +195,7 @@ body.shake{animation:shake .4s}
           <p id="hi"></p>
           <div class="big" id="who"></div>
           <p id="budget"></p>
+          <a class="mine" id="mine" href="#folk">Sjá söguna mína</a>
           <button id="hide" type="button">Fela</button>
         </div>
       </section>
@@ -434,7 +438,7 @@ function route() {
   const h = location.hash.slice(1);
   const ps = allPeople(), match = ps.find(p => slug(p) === h);
   showPerson(match || person || ps[0]);
-  if (match) { markNav("folk"); $("folk").scrollIntoView(); }
+  if (match) { markNav("folk"); requestAnimationFrame(() => $("folk").scrollIntoView({block: "start"})); }
 }
 addEventListener("hashchange", route);
 const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) markNav(e.target.id); }, {rootMargin: "-45% 0px -50% 0px"});
@@ -481,8 +485,16 @@ $("f").addEventListener("submit", async ev => {
   $("hi").textContent = `Hæ ${r.giver}, þú kaupir gjöf handa`;
   $("who").textContent = r.receiver;
   $("budget").textContent = `Budget ${kr(cur ? cur.budget : r.budget)}`;
+  const known = hist && allPeople().includes(r.giver);
+  $("mine").hidden = !known;
+  $("mine").href = "#" + slug(r.giver);
   $("ask").hidden = true; $("result").hidden = false;
   restart($("result").querySelector(".card"), "reveal");
+});
+$("mine").addEventListener("click", e => {
+  e.preventDefault();
+  history.replaceState(null, "", $("mine").getAttribute("href"));
+  route();
 });
 $("hide").addEventListener("click", () => {
   $("who").textContent = ""; keyEl.value = "";
