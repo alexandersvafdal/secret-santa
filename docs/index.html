@@ -325,7 +325,7 @@ body.shake{animation:shake .4s}
         </div>
       </section>
       <div class="cd" id="cd" aria-live="off">
-        <p class="cdl" id="cdl">Til aðfangadags kl. 18</p>
+        <p class="cdl" id="cdl">Hittumst 27. des. kl. 12:30</p>
         <div class="tiles" id="tiles">
           <div><b id="cdD">–</b><span>dagar</span></div>
           <div><b id="cdH">–</b><span>klst</span></div>
@@ -583,23 +583,20 @@ $("hat").addEventListener("click", async () => {
   burst(...hatTop(), 36, 5, 18); hatClass(""); busy = false;
 });
 
-/* ---------- countdown to aðfangadagur kl. 18 (Reykjavík = UTC all year) ---------- */
+/* ---------- countdown to the gift swap: 27 Dec 2026 at 12:30 Icelandic time (Reykjavík = UTC all year) ---------- */
 {
   const pad = n => String(n).padStart(2, "0");
-  const target = now => {
-    const y = now.getUTCFullYear();
-    return now.getTime() < Date.UTC(y, 11, 27) ? Date.UTC(y, 11, 24, 18) : Date.UTC(y + 1, 11, 24, 18);
-  };
+  const MEET = Date.UTC(2026, 11, 27, 12, 30); // change this each year
   const tickCd = () => {
-    const now = new Date(), ms = target(now) - now.getTime();
+    const ms = MEET - Date.now();
     if (ms <= 0) { $("cd").classList.add("done"); $("cdl").textContent = "Gleðileg jól!"; return; }
-    $("cd").classList.remove("done"); $("cdl").textContent = "Til aðfangadags kl. 18";
+    $("cd").classList.remove("done"); $("cdl").textContent = "Hittumst 27. des. kl. 12:30";
     const s = Math.floor(ms / 1000);
     $("cdD").textContent = Math.floor(s / 86400);
     $("cdH").textContent = pad(Math.floor(s / 3600) % 24);
     $("cdM").textContent = pad(Math.floor(s / 60) % 60);
     $("cdS").textContent = pad(s % 60);
-    $("tiles").setAttribute("aria-label", `${Math.floor(s / 86400)} dagar til aðfangadags`);
+    $("tiles").setAttribute("aria-label", `${Math.floor(s / 86400)} dagar þar til við hittumst`);
   };
   tickCd(); setInterval(tickCd, 1000);
 }
