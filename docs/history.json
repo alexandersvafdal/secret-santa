@@ -193,12 +193,44 @@
   {
    "year": 2026,
    "budget": 5000,
-   "pairs": null,
+   "pairs": [
+    [
+     "Sindri",
+     "Alex"
+    ],
+    [
+     "Sigurgeir",
+     "Birgir"
+    ],
+    [
+     "Jóhann",
+     "Breki"
+    ],
+    [
+     "Birgir",
+     "Sigurgeir"
+    ],
+    [
+     "Alex",
+     "Jóhann"
+    ],
+    [
+     "Breki",
+     "Sindri"
+    ]
+   ],
    "partial": false,
    "current": true,
    "name": null,
    "story": null,
-   "gifts": null
+   "gifts": {
+    "Sindri": "3 Titleist golfboltar, 3D-prentað hulstur fyrir 6 bolta og þvengur",
+    "Sigurgeir": "Lucie Kaas viðarmýs",
+    "Jóhann": "Stjörnuskrúfjárn, mínusskrúfjárn og toppasett fyrir skrúfvélar",
+    "Birgir": "2 Lego Roses",
+    "Alex": "Minecraft Lego, skotglas, gafflar, L'Oréal Men Expert sápa, lítil handgerð mús frá Sólheimum, malt og appelsín, lítið Minecraft Lego-sett og OLW Crunch snakk",
+    "Breki": "Bjórglas frá Holmegaard (Det Danske Glas), úr Líf og list"
+   }
   }
  ]
 }

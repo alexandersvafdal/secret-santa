@@ -72,6 +72,7 @@ nav a.on{background:rgba(255,255,255,.16);color:#fff}
 .hero h1{font-size:clamp(64px,9vw,112px);line-height:.92;text-shadow:0 4px 0 rgba(0,0,0,.18)}
 .hero h1 span{color:var(--gold)}
 .lede{font-size:clamp(19px,2.2vw,24px);font-weight:500;color:var(--pink);margin:22px 0 0;line-height:1.35}
+.lede a{color:var(--gold);font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}
 .pill{display:inline-block;margin-top:22px;padding:10px 20px;border-radius:999px;background:#fff;color:var(--red);font-weight:700;font-size:19px;white-space:nowrap;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .hatbox{position:relative;display:flex;justify-content:center}
 .hat{width:min(520px,100%);height:auto;overflow:visible;transform-origin:50% 88%;cursor:pointer;-webkit-user-select:none;user-select:none}
@@ -307,7 +308,7 @@ body.shake{animation:shake .4s}
     <div>
       <section id="ask">
         <h1>Secret<br>Santa <span id="yr">2026</span></h1>
-        <p class="lede">Dregið úr hattinum.<br>Sláðu inn lykilinn þinn.</p>
+        <p class="lede" id="lede">Dregið úr hattinum.<br>Sláðu inn lykilinn þinn.</p>
         <span class="pill" id="pill">Budget 5.000 kr</span>
         <form id="f">
           <input id="key" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="14" inputmode="text" enterkeyhint="go" placeholder="XXXX-XXXX-XXXX" aria-label="Lykill">
@@ -403,7 +404,7 @@ body.shake{animation:shake .4s}
 
 <footer><div class="in">
   <p class="fj">Gleðileg jól</p>
-  <p>Fyrstu árin eru skráð eftir minni. Pörin í ár eru dulkóðuð og sjást hvergi.</p>
+  <p id="fnote">Fyrstu árin eru skráð eftir minni. Pörin í ár eru dulkóðuð og sjást hvergi.</p>
   <a href="#draga">Aftur efst ↑</a>
 </div></footer>
 
@@ -421,6 +422,7 @@ const num = n => Number(n).toLocaleString("de-DE");
 const kr = n => num(n) + " kr";
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").replace(/ö/g, "o").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const listOf = a => a.length > 1 ? a.slice(0, -1).join(", ") + " og " + a[a.length - 1] : String(a[0] ?? "");
 const plink = (name, cls) => { const a = el("a", "pl" + (cls ? " " + cls : ""), name); a.href = "#" + slug(name); return a; };
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 const isLight = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")) === "light";
@@ -616,6 +618,11 @@ function renderHistory() {
   $("lead").textContent = `Byrjuðum á ${kr(first.budget)} árið ${first.year} og bætum ${kr(hist.step)} við á hverju ári. Í ár er það ${kr(last.budget)}.`;
   $("bars").innerHTML = ys.map((y, i) => `<div class="bar${y.current ? " cur" : ""}" data-y="${y.year}" style="--i:${i}"><div class="v">${num(y.budget)}<small> kr</small></div><div class="f" style="height:${(y.budget / max) * 80}%"></div></div>`).join("");
   $("yrs").innerHTML = ys.map(y => `<button class="yr" type="button" data-y="${y.year}" aria-pressed="false">${y.year}</button>`).join("");
+  if (last.current && last.pairs) {
+    const a = el("a", "", `Sjá listann ${last.year} ↓`); a.href = "#sagan";
+    $("lede").replaceChildren("Gjafirnar eru opnaðar.", el("br"), a);
+    $("fnote").textContent = "Fyrstu árin eru skráð eftir minni.";
+  }
   const lastWithPairs = [...ys].reverse().find(y => y.pairs);
   showYear((lastWithPairs || last).year);
 }
@@ -628,7 +635,7 @@ function showYear(year) {
   const h3 = el("h3", "", String(y.year));
   if (y.name) h3.append(" ", el("span", "yn", y.name));
   d.append(h3, el("p", "meta", `Budget ${kr(y.budget)}` + (y.story ? ` · ${y.story}` : "")));
-  if (y.current) { const s = el("div", "secret"); s.innerHTML = LOCK; s.append(el("span", "", "Leyndarmál þar til gjafirnar eru opnaðar.")); d.append(s); return; }
+  if (y.current && !y.pairs) { const s = el("div", "secret"); s.innerHTML = LOCK; s.append(el("span", "", "Leyndarmál þar til gjafirnar eru opnaðar.")); d.append(s); return; }
   if (!y.pairs) { d.append(el("p", "empty", "Engin skráning til fyrir þetta ár.")); return; }
   const g = el("div", "slips");
   y.pairs.forEach(([a, b, unsure], i) => {
@@ -662,7 +669,7 @@ function renderStats() {
   const gifts = rec.reduce((t, y) => t + y.pairs.length, 0);
   const allYears = hist.years.reduce((t, y) => t + y.budget, 0) * ps.length;
   const full = rec.filter(y => !y.partial), part = rec.filter(y => y.partial);
-  $("statsLead").textContent = `Reiknað út frá ${full.length} heilum árum (${full.map(y => y.year).join(", ")})` + (part.length ? ` og því sem vitað er um ${part.map(y => y.year).join(" og ")}.` : ".");
+  $("statsLead").textContent = `Reiknað út frá ${full.length} heilum árum (${full.map(y => y.year).join(", ")})` + (part.length ? ` og því sem vitað er um ${listOf(part.map(y => y.year))}.` : ".");
   const kpi = (v, l) => { const d = el("div", "kpi"); d.append(el("b", "", v), el("span", "", l)); return d; };
   $("kpis").replaceChildren(
     kpi(cur ? kr(cur.budget * ps.length) : "–", `Fer í gjafir í ár (${ps.length} × ${cur ? kr(cur.budget) : ""})`),
@@ -675,8 +682,10 @@ function renderStats() {
   const undE = Object.entries(und), maxU = Math.max(...undE.map(([, s]) => s.size));
   const top = undE.filter(([, s]) => s.size === maxU);
   cards.push(card("Oftast dregin saman", top.map(([k]) => k.replace("|", " & ")).join(", "), `${maxU} sinnum, í aðra hvora áttina.`));
-  const rep = Object.entries(dir).filter(([, ys]) => ys.length > 1);
-  cards.push(card("Sami aftur", rep.length ? rep.map(([k]) => k.replace("→", " → ")).join(", ") : "Enginn", rep.length ? rep.map(([k, ys]) => `${k.split("→")[0]}: ${ys.join(" og ")}`).join(". ") + "." : "Enginn hefur dregið sama nafn tvisvar."));
+  const rep = Object.entries(dir).filter(([, ys]) => ys.length > 1), maxR = Math.max(0, ...rep.map(([, ys]) => ys.length));
+  const topR = rep.filter(([, ys]) => ys.length === maxR);
+  cards.push(card("Oftast sama nafnið", topR.length ? topR.map(([k]) => k.replace("→", " → ")).join(", ") : "Enginn",
+    topR.length ? topR.map(([k, ys]) => `${k.split("→")[0]}: ${listOf(ys)}`).join(". ") + `. Alls hafa ${rep.length} pör endurtekið sig.` : "Enginn hefur dregið sama nafn tvisvar."));
   cards.push(card("Skiptust á", swaps.length ? swaps.map(([a, b]) => `${a} & ${b}`).join(", ") : "Engin", swaps.length ? swaps.map(([a, b, y]) => `${a} & ${b} árið ${y}`).join(". ") + "." : "Engir tveir hafa dregið hvorn annan sama ár."));
   const never = [];
   for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) if (!und[key(ps[i], ps[j])]) never.push(`${ps[i]} & ${ps[j]}`);
@@ -696,7 +705,7 @@ function renderStats() {
       const td = el("td", g === r ? "self" : ys.length > 1 ? "c2" : ys.length ? "c1" : "");
       const q = y => unsure.has(`${g}→${r}:${y}`);
       ys.forEach(y => td.append(el("span", "", short(y) + (q(y) ? "?" : ""))));
-      if (g !== r) { td.dataset.g = g; td.dataset.r = r; td.dataset.y = ys.map(y => q(y) ? `${y} (óstaðfest)` : y).join(" og "); }
+      if (g !== r) { td.dataset.g = g; td.dataset.r = r; td.dataset.y = listOf(ys.map(y => q(y) ? `${y} (óstaðfest)` : y)); }
       tr.append(td);
     }
     tb.append(tr);
@@ -732,8 +741,9 @@ function showPerson(p) {
   for (const y of [...hist.years].reverse()) {
     const li = el("li", y.current ? "cur" : "");
     const yy = el("div", "y", String(y.year)); yy.append(el("small", "", kr(y.budget)));
-    const row = el("div", "row" + (y.current ? " cur" : ""));
-    if (y.current) row.append(el("div", "na", "Dregið. Leyndarmál þar til gjafirnar eru opnaðar."));
+    const secret = y.current && !y.pairs;
+    const row = el("div", "row" + (secret ? " cur" : ""));
+    if (secret) row.append(el("div", "na", "Dregið. Leyndarmál þar til gjafirnar eru opnaðar."));
     else if (!y.pairs) row.append(el("div", "na", "Engin skráning."));
     else {
       const gave = y.pairs.find(([g]) => g === p), got = y.pairs.find(([, r]) => r === p);
